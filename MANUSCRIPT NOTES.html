@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手稿札記 MANUSCRIPT NOTES — 月宿 TSUKIYADO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #111110;
+  --panel: #191817;
+  --paper: #151413;
+  --paper2: #1e1d1c;
+  --note-bg: #151413;
+  --note-bg-alt: #1f1d1c;
+  --note-bg-third: #26211b; /* 第 3、6、9... 張便條色（原本寫死在這裡） */
+  --note-ink: #dfd3c0;
+  --note-sub: #9a8e7e;
+  --tape: rgba(180, 172, 158, 0.103);
+  --white: #d9d0c2;
+  --muted: #82796e;
+  --red: #934b49;
+  --silver: #a9a9b0;
+  --border: rgba(207,190,164,.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: "Noto Serif TC", serif;
+  font-weight: 400;
+  letter-spacing: .08em;
+  overflow-x: clip;
+}
+
+button { font-family: inherit; }
+
+/* 紙張顆粒與背景疊加圖層 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  z-index: 20;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("images/1212.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0.12;
+}
+
+/* 左右兩側漂浮文字容器 */
+.side-ambient {
+  position: fixed;
+  top: 74px;
+  bottom: 0;
+  width: max(120px, calc((100vw - min(1200px, 90vw)) / 2));
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  user-select: none;
+}
+
+.side-ambient.left { left: 0; }
+.side-ambient.right { right: 0; }
+
+.float-keyword {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+  font-size: 60px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  color: rgba(217, 208, 194, 0.11);
+  white-space: nowrap;
+  animation: driftSlow 11s ease-in-out infinite;
+}
+
+.float-keyword.accent {
+  color: rgba(133, 10, 10, 0.329);
+}
+
+.float-poem {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: "Noto Serif TC", serif;
+  font-size: 21px;
+  line-height: 2.1;
+  letter-spacing: 0.24em;
+  color: rgba(184, 175, 162, 0.082);
+  white-space: nowrap;
+  animation: driftPoem 14s ease-in-out infinite;
+}
+
+.kw-1 { top: 8%;  left: 24%; animation-delay: 0s; }
+.kw-2 { top: 44%; left: 16%; animation-delay: -3.5s; }
+.kw-3 { top: 72%; left: 26%; animation-delay: -7s; }
+
+.kw-4 { top: 12%; right: 24%; animation-delay: -2s; }
+.kw-5 { top: 46%; right: 24%; animation-delay: -5.5s; }
+.kw-6 { top: 60%; right: 60%; animation-delay: -9s; }
+
+.poem-1 { top: 18%; left: 62%; animation-delay: -1.5s; }
+.poem-2 { top: 56%; left: 66%; animation-delay: -6s; }
+.poem-3 { top: 26%; right: 40%; animation-delay: -4s; }
+
+@keyframes driftSlow {
+  0%, 100% { transform: translateY(-16px); opacity: 0.55; }
+  50% { transform: translateY(16px); opacity: 1; }
+}
+
+@keyframes driftPoem {
+  0%, 100% { transform: translateY(14px); opacity: 0.45; }
+  50% { transform: translateY(-14px); opacity: 0.95; }
+}
+
+@media (max-width: 1340px) and (min-width: 761px) {
+  .side-ambient { width: 96px; }
+  .float-keyword { font-size: 28px; letter-spacing: 0.3em; }
+  .float-poem { font-size: 16px; line-height: 1.9; }
+}
+
+/* 頂部導覽 */
+header {
+  height: 74px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(17, 17, 16, 0.72);
+  backdrop-filter: blur(4px);
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+}
+
+.brand-name {
+  font-size: 22px;
+  letter-spacing: .2em;
+}
+
+.brand-en {
+  font: 12px "Cormorant Garamond", serif;
+  letter-spacing: .25em;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .15em;
+  padding: 10px 0;
+  position: relative;
+  transition: color .25s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--white);
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--red);
+}
+
+/* 外框 */
+.shell {
+  width: min(1200px, 90%);
+  margin: 45px auto;
+  border: 1px solid var(--border);
+  background: rgba(25, 24, 23, 0.78);
+  min-height: 690px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 25px 80px #0008;
+}
+
+.shell::before {
+  content: "MANUSCRIPT NOTES / SCRAP LOG";
+  position: absolute;
+  top: 19px;
+  right: 25px;
+  font: 10px "Cormorant Garamond", serif;
+  color: #655c53;
+  letter-spacing: .25em;
+  z-index: 2;
+}
+
+.page-wrap {
+  padding: 72px 8%;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.page-head .num {
+  color: var(--red);
+  font: 34px "Cormorant Garamond", serif;
+}
+
+.page-head h1 {
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: .18em;
+}
+
+.page-head .en {
+  margin-left: auto;
+  color: var(--muted);
+  font: 12px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: .15em;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  transition: .25s;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  color: var(--white);
+  border-color: var(--red);
+}
+
+.eyebrow {
+  font: 12px "Cormorant Garamond", serif;
+  letter-spacing: .3em;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 13px;
+  line-height: 2.25;
+  color: #aaa092;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* 工具列與篩選 */
+.notes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 26px 0 38px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  background: rgba(32, 30, 28, 0.72);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.filter-btn:hover {
+  color: var(--white);
+  border-color: rgba(207, 190, 164, .45);
+}
+
+.filter-btn.active {
+  color: var(--white);
+  border-color: var(--red);
+  background: rgba(147, 75, 73, 0.16);
+}
+
+/* 舊便條紙網格 */
+.memo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.memo-sheet {
+  position: relative;
+  background-color: var(--note-bg);
+  background-image:
+    linear-gradient(to bottom, rgba(214, 195, 165, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at top right, rgba(147, 75, 73, 0.08), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(0, 0, 0, 0.35), transparent 65%);
+  background-size: 100% 30px, 100% 100%, 100% 100%;
+  border: 1px solid rgba(214, 194, 160, 0.24);
+  border-bottom-right-radius: 18px 8px;
+  padding: 34px 22px 24px;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 24px rgba(15, 12, 9, 0.35);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.memo-sheet:nth-child(3n+1) {
+  transform: rotate(-0.8deg);
+  background-color: var(--note-bg);
+}
+
+.memo-sheet:nth-child(3n+2) {
+  transform: rotate(0.6deg);
+  background-color: var(--note-bg-alt);
+}
+
+.memo-sheet:nth-child(3n) {
+  transform: rotate(-0.4deg);
+  background-color: #1e1e1c;
+}
+
+.memo-sheet:hover {
+  transform: rotate(0deg) translateY(-4px);
+  border-color: rgba(147, 75, 73, 0.65);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.6);
+}
+
+.memo-sheet.hidden {
+  display: none;
+}
+
+/* 便條紙頂部半透明膠帶 */
+.memo-sheet::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 78px;
+  height: 18px;
+  background: var(--tape);
+  border-left: 1px dashed rgba(217, 208, 194, 0.22);
+  border-right: 1px dashed rgba(217, 208, 194, 0.22);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+/* 便條紙右下角微捲起邊角 */
+.memo-sheet::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, transparent 50%, rgba(17, 17, 16, 0.62) 50%, rgba(214, 194, 160, 0.14) 100%);
+  border-bottom-right-radius: 18px 8px;
+  pointer-events: none;
+}
+
+.memo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(214, 194, 160, 0.16);
+}
+
+.memo-code {
+  font: 11px "Cormorant Garamond", serif;
+  letter-spacing: .22em;
+  color: var(--red);
+}
+
+.memo-date {
+  font: 10px "Cormorant Garamond", serif;
+  letter-spacing: .16em;
+  color: var(--note-sub);
+}
+
+.memo-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--note-ink);
+  letter-spacing: .1em;
+}
+
+.memo-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 2.15;
+  color: #c7b9a5;
+}
+
+.memo-foot {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(214, 194, 160, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--note-sub);
+  letter-spacing: .12em;
+}
+
+.memo-tag {
+  color: #b8837e;
+}
+
+footer {
+  width: min(1200px, 90%);
+  margin: -25px auto 30px;
+  display: flex;
+  justify-content: space-between;
+  color: #625b53;
+  font: 11px "Cormorant Garamond", serif;
+  letter-spacing: .25em;
+}
+
+@media (max-width: 960px) {
+  .memo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+/* 手機與平板窄螢幕自適應 */
+@media (max-width: 760px) {
+  .side-ambient {
+    width: 36px;
+    top: 116px;
+  }
+
+  .float-keyword {
+    font-size: 26px;
+    letter-spacing: 0.2em;
+  }
+
+  .float-poem {
+    font-size: 9px;
+    line-height: 1.75;
+    letter-spacing: 0.12em;
+  }
+
+  .kw-1 { top: 6%;  left: 8%; }
+  .kw-2 { top: 42%; left: 8%; }
+  .kw-3 { top: 74%; left: 8%; }
+  .kw-4 { top: 10%; right: 8%; }
+  .kw-5 { top: 46%; right: 8%; }
+  .kw-6 { top: 70%; right: 8%; }
+
+  .poem-1 { top: 18%; left: 52%; }
+  .poem-2 { top: 56%; left: 48%; }
+  .poem-3 { top: 26%; right: 48%; }
+
+  header {
+    height: auto;
+    padding: 16px 5%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  nav a {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
+
+  .shell {
+    width: 92%;
+    margin: 20px auto 36px;
+    min-height: auto;
+  }
+
+  .page-wrap {
+    padding: 40px 6% 36px;
+  }
+
+  .page-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+
+  .page-head .num {
+    font-size: 26px;
+  }
+
+  .page-head h1 {
+    font-size: 19px;
+  }
+
+  .page-head .back-link {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  p {
+    font-size: 12.5px;
+    line-height: 2.05;
+  }
+
+  .notes-toolbar {
+    margin: 20px 0 28px;
+  }
+
+  .filter-group {
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 6px 11px;
+    font-size: 10.5px;
+  }
+
+  .memo-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .memo-sheet,
+  .memo-sheet:nth-child(3n+1),
+  .memo-sheet:nth-child(3n+2),
+  .memo-sheet:nth-child(3n) {
+    transform: rotate(0deg);
+    padding: 28px 18px 20px;
+  }
+
+  .memo-sheet:hover {
+    transform: translateY(-2px);
+  }
+
+  .memo-title {
+    font-size: 15px;
+  }
+
+  .memo-body {
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .page-head .en,
+  .shell::before {
+    display: none;
+  }
+
+  footer {
+    width: 92%;
+    margin: -10px auto 26px;
+    font-size: 9px;
+    letter-spacing: .16em;
+  }
+}
+
+/* 超小螢幕收斂左右漂浮字 */
+@media (max-width: 420px) {
+  .side-ambient {
+    width: 24px;
+  }
+
+  .float-keyword {
+    font-size: 20px;
+    letter-spacing: 0.16em;
+  }
+
+  .float-poem {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<!-- 左側漂浮文字 -->
+<div class="side-ambient left" aria-hidden="true">
+  <span class="float-keyword kw-4">月に吠える</span>
+  <span class="float-keyword kw-2">少女X</span>
+  <span class="float-keyword accent kw-3">滿月</span>
+
+  <div class="float-poem poem-1">
+    片方だけの翼では、空を飛ぶ<br>
+    &emsp;&emsp;ことはできない。彼は窓の外<br>
+    &emsp;&emsp;&emsp;&emsp;にいる彼らを見つめた。
+  </div>
+
+  <div class="float-poem poem-2">
+    いつも、<br>
+    &emsp;&emsp;なぜおれはこれなんだ、<br>
+    犬よ、<br>
+    &emsp;&emsp;青白いふしあはせの犬よ。
+  </div>
+</div>
+
+<!-- 右側漂浮文字 -->
+<div class="side-ambient right" aria-hidden="true">
+  <span class="float-keyword accent kw-1">黑貓</span>
+  <span class="float-keyword accent kw-5">玫瑰</span>
+  <span class="float-keyword kw-6">汚れつちまつた悲しみに</span>
+
+  <div class="float-poem poem-3">
+    汚れつちまつた悲しみに<br>
+    &emsp;&emsp;今日も小雪の降りかかる<br>
+    汚れつちまつた悲しみに<br>
+    &emsp;&emsp;今日も風さへ吹きすぎる
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <span class="brand-name">月宿</span>
+    <span class="brand-en">TSUKIYADO ARCHIVE</span>
+  </div>
+
+  <nav>
+    <a href="index.html#home">序章</a>
+    <a href="index.html#characters">人物</a>
+    <a href="index.html#relation">關係</a>
+    <a href="index.html#timeline">年表</a>
+    <a href="index.html#archive" class="active">檔案</a>
+  </nav>
+</header>
+
+<div class="shell">
+  <main class="page-wrap">
+    <div class="page-head">
+      <span class="num">04-B</span>
+      <h1>手稿札記</h1>
+      <span class="en">MANUSCRIPT NOTES</span>
+      <a href="index.html#archive" class="back-link">← 返回資料檔案</a>
+    </div>
+
+    <div class="eyebrow">SCRAP MEMOS &amp; DRAFT FRAGMENTS</div>
+    <p>
+      收錄設定草稿、零碎對白與日常片段。<br>
+    </p>
+
+    <div class="notes-toolbar">
+      <div class="filter-group" role="group" aria-label="札記分類篩選">
+        <button class="filter-btn active" data-filter="all">全部便條</button>
+        <button class="filter-btn" data-filter="setting">設定草稿</button>
+        <button class="filter-btn" data-filter="daily">日常片段</button>
+        
+      </div>
+    </div>
+
+    <div class="memo-grid" id="memoGrid">
+      <!-- 便條 1：三個人怎麼認路 -->
+      <article class="memo-sheet" data-category="daily">
+        <div class="memo-top">
+          <span class="memo-code">MEMO / 01</span>
+          <span class="memo-date">NOTE · DIRECTION</span>
+        </div>
+        <h2 class="memo-title">▪︎三個人怎麼認路</h2>
+        <p class="memo-body">
+          中也：三人裡最會認路的（除了酒醉）<br>
+          萩原：可以記得怎麼走但有時候會突然路痴，就是靠賭今天萩原是不是路痴<br>
+          小鳴：異能讓她習慣了只需要確認方向，剩下的事情自然會解決。反正目標在哪裡她知道，路上有障礙就繞過去，沒有必要把整條路記下來。所以在現實的話小鳴有時候會迷路他只會記得明顯的地標。
+        </p>
+        <div class="memo-foot">
+          <span class="memo-tag">#日常片段</span>
+          <span>DIRECTION</span>
+        </div>
+      </article>
+
+      <!-- 便條 2：三人出遊的可靠度 -->
+      <article class="memo-sheet" data-category="daily">
+        <div class="memo-top">
+          <span class="memo-code">MEMO / 02</span>
+          <span class="memo-date">NOTE · DIRECTION</span>
+        </div>
+        <h2 class="memo-title">▪︎三人出遊的可靠度</h2>
+        <p class="memo-body">
+          三人出遊的可靠度：中也 ＞ 萩原（視當日運勢）＞ 小鳴（視地標密度）。
+        </p>
+        <div class="memo-foot">
+          <span class="memo-tag">#日常片段</span>
+          <span>DIRECTION</span>
+        </div>
+      </article>
+
+      <!-- 便條 3：RPG 遊戲時 -->
+      <article class="memo-sheet" data-category="setting">
+        <div class="memo-top">
+          <span class="memo-code">MEMO / 03</span>
+          <span class="memo-date">NOTE · RPG</span>
+        </div>
+        <h2 class="memo-title">▪︎rpg遊戲時</h2>
+        <p class="memo-body">
+          中也：現實中最會認路，遊戲裡也能一路推進到 BOSS 面前。<br>
+          萩原：現實中有時候會突然路痴，遊戲裡同樣無法保證今天的導航功能正常運作。<br>
+          小鳴：現實中靠異能就能知道目標在哪裡，習慣了「知道方向就能抵達」的生活方式。結果到了 RPG 裡，異能沒辦法幫她導航，她就真的得自己認路了。
+        </p>
+        <div class="memo-foot">
+          <span class="memo-tag">#設定草稿</span>
+          <span>RPG / NAV</span>
+        </div>
+      </article>
+
+      <!-- 便條 4：三人的休假 -->
+      <article class="memo-sheet" data-category="daily">
+        <div class="memo-top">
+          <span class="memo-code">MEMO / 04</span>
+          <span class="memo-date">NOTE · DAY OFF</span>
+        </div>
+        <h2 class="memo-title">▪︎三人的休假</h2>
+        <p class="memo-body">
+          小鳴：小鳴的休息就真的是休息，直接睡一整天然後起來吃飯而已，除非萩原或中也約他出門。<br>
+          萩原：萩原休假會睡到自然醒然後散步、去咖啡廳坐著這一些休閒的事<br>
+          中也：中也會去騎車，也會在休假日保養車什麼的，他對生活也蠻有講究的。
+        </p>
+        <div class="memo-foot">
+          <span class="memo-tag">#日常片段</span>
+          <span>DAY OFF</span>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <span>TSUKIYADO ARCHIVE</span>
+  <span>MANUSCRIPT NOTES</span>
+</footer>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const memoSheets = document.querySelectorAll('.memo-sheet');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+
+      memoSheets.forEach(sheet => {
+        const match = filter === 'all' || sheet.dataset.category === filter;
+        sheet.classList.toggle('hidden', !match);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
