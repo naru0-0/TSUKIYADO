@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>月宿 TSUKIYADO — Archive</title>
+<title>昔日影像 ARCHIVAL FRAMES — 月宿 TSUKIYADO</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -12,10 +12,10 @@
   --panel: #191817;
   --paper: #292622;
   --paper2: #211f1c;
-  --white: #ebe1d2;
-  --muted: #887e73;
-  --red: rgb(175, 71, 67);
-  --silver: #beab92;
+  --white: #d9d0c2;
+  --muted: #82796e;
+  --red: #934b49;
+  --silver: #a9a9b0;
   --border: rgba(207,190,164,.2);
 }
 
@@ -28,11 +28,12 @@ body {
   font-family: "Noto Serif TC", serif;
   font-weight: 400;
   letter-spacing: .08em;
+  overflow-x: clip;
 }
 
 button { font-family: inherit; }
 
-/* 背景 */
+/* 紙張顆粒與背景疊加圖層 */
 body::before {
   content: "";
   position: fixed;
@@ -42,25 +43,25 @@ body::before {
   z-index: 20;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
 }
-/* 疊加透明圖檔（不影響點擊與文字可讀性） */
-/* 指定透明圖檔疊加層（1212.png） */
+
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -10;
+  z-index: 0;
   background-image: url("images/1212.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
-  opacity: 0.16;
+  opacity: 0.12;
   filter: blur(0px);
 }
+
 /* 左右兩側漂浮文字容器（自動偵測主框架外的左右留白區域） */
 .side-ambient {
   position: fixed;
-  top: 74px; /* 避開頂部 header */
+  top: 74px;
   bottom: 0;
   width: max(120px, calc((100vw - min(1200px, 90vw)) / 2));
   pointer-events: none;
@@ -83,11 +84,10 @@ body::after {
   color: rgba(217, 208, 194, 0.11);
   white-space: nowrap;
   animation: driftSlow 11s ease-in-out infinite;
-  filter: blur(0.7px);
 }
 
 .float-keyword.accent {
-  color: rgba(133, 10, 10, 0.329); /* 帶一點暗紅色調 */
+  color: rgba(133, 10, 10, 0.329);
 }
 
 /* 偏小字體：三段詩句引文 */
@@ -101,10 +101,8 @@ body::after {
   color: rgba(184, 175, 162, 0.082);
   white-space: nowrap;
   animation: driftPoem 14s ease-in-out infinite;
-  filter: blur(1.2px);
 }
 
-/* 個別位置與時間差錯開，避免重疊或同時上下動 */
 .kw-1 { top: 8%;  left: 24%; animation-delay: 0s; }
 .kw-2 { top: 44%; left: 16%; animation-delay: -3.5s; }
 .kw-3 { top: 72%; left: 26%; animation-delay: -7s; }
@@ -139,53 +137,20 @@ body::after {
   }
 }
 
-/* 當螢幕寬度不足以容納兩側留白時自動隱藏，不影響手機與小視窗閱讀 */
-/* 桌機寬螢幕：左右留白較寬，文字可較舒展 */
 @media (max-width: 1340px) and (min-width: 761px) {
   .side-ambient {
     width: 96px;
   }
 
   .float-keyword {
-    font-size: 17px;
-    letter-spacing: 0.32em;
+    font-size: 28px;
+    letter-spacing: 0.3em;
   }
 
   .float-poem {
-    font-size: 20px;
+    font-size: 16px;
     line-height: 1.9;
   }
-}
-
-/* 手機與窄螢幕：貼邊低調漂浮，避免遮擋主內容與點擊 */
-@media (max-width: 560px) {
-  .side-ambient {
-    width: 44px;
-    top: 84px;
-  }
-
-  .float-keyword {
-    font-size: 38px;
-    letter-spacing: 0.22em;
-    color: rgba(217, 208, 194, 0.11);
-  }
-
-  .float-keyword.accent {
-    color: rgba(133, 10, 10, 0.329);
-  }
-
-.float-poem {
-    font-size: 8.5px;
-    line-height: 1.7;
-    letter-spacing: 0.12em;
-    color: rgba(184, 175, 162, 0.082);
-  }
-
-  .kw-2 { top: 42%; left: 10%; }
-  .kw-5 { top: 44%; right: 10%; }
-  .poem-1 { top: 18%; left: 56%; }
-  .poem-2 { top: 58%; left: 14%; }
-  .poem-3 { top: 26%; right: 56%; }
 }
 
 /* 頂部 */
@@ -196,30 +161,27 @@ header {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
-  background: rgba(17,17,16,);
-  backdrop-filter: blur(4px); /* 選用：讓背景圖透過導覽列時帶一點霧面感，文字更清楚 */
+  background: rgba(17, 17, 16, 0.72);
+  backdrop-filter: blur(4px);
   position: relative;
-  z-index: 5;
+  z-index: 2;
 }
 
 .brand {
   display: flex;
   align-items: baseline;
   gap: 13px;
-  
 }
 
 .brand-name {
   font-size: 22px;
   letter-spacing: .2em;
-  
 }
 
 .brand-en {
   font: 12px "Cormorant Garamond", serif;
   letter-spacing: .25em;
   color: var(--muted);
-  
 }
 
 nav {
@@ -227,22 +189,22 @@ nav {
   gap: 30px;
 }
 
-nav button {
+nav a {
   color: var(--muted);
-  background: none;
-  border: 0;
+  text-decoration: none;
   font-size: 12px;
   letter-spacing: .15em;
-  cursor: pointer;
   padding: 10px 0;
   position: relative;
   transition: color .25s;
 }
 
-nav button:hover,
-nav button.active { color: var(--white); }
+nav a:hover,
+nav a.active {
+  color: var(--white);
+}
 
-nav button.active::after {
+nav a.active::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -257,14 +219,15 @@ nav button.active::after {
   width: min(1200px, 90%);
   margin: 45px auto;
   border: 1px solid var(--border);
-  background: rgba(15, 13, 10, 0.555);
+  background: rgba(25, 24, 23, 0.78);
   min-height: 690px;
   position: relative;
+  z-index: 1;
   box-shadow: 0 25px 80px #0008;
 }
 
 .shell::before {
-  content: "CONFIDENTIAL RECORD";
+  content: "ARCHIVAL FRAMES / VISUAL LOG";
   position: absolute;
   top: 19px;
   right: 25px;
@@ -274,15 +237,10 @@ nav button.active::after {
   z-index: 2;
 }
 
-.page {
-  display: none;
-  min-height: 690px;
+.page-wrap {
   padding: 72px 8%;
-  overflow-x: clip;
   animation: appear .4s ease;
 }
-
-.page.active { display: block; }
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(8px); }
@@ -295,7 +253,7 @@ nav button.active::after {
   gap: 18px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 20px;
-  margin-bottom: 38px;
+  margin-bottom: 28px;
 }
 
 .page-head .num {
@@ -303,7 +261,7 @@ nav button.active::after {
   font: 34px "Cormorant Garamond", serif;
 }
 
-.page-head h2 {
+.page-head h1 {
   font-size: 22px;
   font-weight: 400;
   margin: 0;
@@ -321,728 +279,242 @@ nav button.active::after {
   font: 12px "Cormorant Garamond", serif;
   letter-spacing: .3em;
   color: var(--red);
+  margin-bottom: 10px;
 }
 
 p {
   font-size: 13px;
-  line-height: 2.4;
+  line-height: 2.2;
   color: #aaa092;
+  text-wrap: pretty;
+  line-break: strict;
+  overflow-wrap: break-word;
 }
 
-/* 首頁 Banner 版面（圖上、文字下） */
-.hero {
-  min-height: 545px;
+/* 返回連結與分類列 */
+.archive-toolbar {
   display: flex;
-  flex-direction: column;
-  gap: 36px;
-}
-
-/* 貼齊 .shell 左右邊緣的滿版 Banner */
-.hero-visual {
-  width: calc(100% + 19.048%);
-  margin-left: -9.524%;
-  margin-top: -72px;
-  height: 360px; /* 原本依 16:9 或 max-height: 520px 撐高，改用 height 或調小數值即可縮短 */
-  max-height: 360px;
-  position: relative;
-  border-bottom: 1px solid rgba(198, 180, 151, 0.32);
-  background: var(--paper2);
-  box-shadow: 0 18px 35px #0008;
-  overflow: hidden;
-}
-
-.hero-visual::after {
-  content: "TSUKIYADO / 001";
-  position: absolute;
-  bottom: 10px;
-  left: 14px;
-  font: 10px "Cormorant Garamond", serif;
-  color: rgba(217, 208, 194, 0.75);
-  letter-spacing: .2em;
-  background: rgba(17, 17, 16, 0.65);
-  padding: 2px 7px;
-}
-
-.hero-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  display: block;
-}
-
-/* 下方文字區：桌機左右並排 */
-.hero-copy {
-  padding: 6px 0 12px;
-  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
+  gap: 18px;
+  margin-bottom: 36px;
 }
 
-.hero-title-block h1 {
-  font-size: clamp(55px, 8vw, 92px);
-  font-weight: 400;
-  letter-spacing: .25em;
-  margin: 14px 0 8px;
-}
-
-.hero-title-block .subtitle {
-  font: 16px "Cormorant Garamond", serif;
-  letter-spacing: .35em;
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--muted);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: .15em;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  transition: .25s;
+  white-space: nowrap;
 }
 
-/* 桌機右欄（線段在右邊） */
-.hero-right {
+.back-link:hover {
+  color: var(--white);
+  border-color: var(--red);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  background: rgba(32, 30, 28, 0.7);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.filter-btn:hover {
+  color: var(--white);
+  border-color: rgba(207, 190, 164, .45);
+}
+
+.filter-btn.active {
+  color: var(--white);
+  border-color: var(--red);
+  background: rgba(147, 75, 73, 0.16);
+}
+
+/* 昔日影像畫廊網格 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.frame-card {
+  background: rgba(32, 30, 28, 0.78);
+  border: 1px solid var(--border);
+  padding: 16px 16px 20px;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
-  margin-top: 130px; /* 往下的距離，可依視覺微調，例如 16px～40px */
-}
-
-.hero-copy .intro {
-  margin-top: 36px;
-  width: 420px;
-  max-width: 100%;
-  border-left: none;
-  border-right: 1px solid var(--red);
-  padding-left: 0;
-  padding-right: 22px;
-}
-
-.hero-copy .poem-lines {
-  margin: 0;
-  text-align: left;
-}
-
-.hero-copy .poem-author {
-  margin-top: 8px;
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-  text-align: right;
-  letter-spacing: .1em;
-}
-
-.hero-mark {
-  margin-top: 24px;
-  color: var(--muted);
-  font: 11px "Cormorant Garamond", serif;
-  letter-spacing: .3em;
-  text-align: right;
-}
-
-/* 平板窄螢幕微調 */
-/* 手機版維持原本間距不變 */
-@media (max-width: 760px) {
-  .hero-right {
-    margin-top: 0;
-    align-self: center;
-    align-items: center;
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-  }
-}
-
-/* 手機版自適應（線段換左邊、整塊靠左） */
-@media (max-width: 760px) {
-  .hero-visual {
-    width: calc(100% + 16.28%);
-    margin-left: -8.14%;
-    margin-top: -65px;
-    height: 252px;      /* 想再更扁就往下調，例如 150px～200px */
-    max-height: 252px;
-  }
-  .hero-copy {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 28px;
-  }
-
-.hero-title-block {
-  margin-top: 0;
-}
-
-  .hero-title-block .eyebrow,
-  .hero-title-block h1,
-  .hero-title-block .subtitle {
-    text-align: center;
-  }
-
-  .hero-title-block h1 {
-    letter-spacing: .2em;
-  }
-
-  .hero-right {
-    align-self: center;
-    align-items: center;
-    width: 100%;
-    margin: 0;
-    padding-left: 0;
-  }
-
-  .hero-copy .intro {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
-    border: none;
-    padding: 0;
-  }
-
-  .hero-copy .poem-lines,
-  .hero-copy .poem-author,
-  .hero-mark {
-    text-align: center;
-  }
-}
-
-
-
-/* 封面原稿紙 */
-.genko-cover {
-  width: 270px;
-  height: 490px;
-  justify-self: center;
+  transition: .3s ease;
+  cursor: pointer;
   position: relative;
-  background-color: rgba(41, 38, 34, 0.329);
-  background-image:
-    linear-gradient(to right, rgba(198,180,151,.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(198,180,151,.28) 1px, transparent 1px);
-  background-size: 46px 46px;
-  border: 1px solid rgba(198,180,151,.3);
-  box-shadow: 14px 18px 35px #0008;
-  padding: 35px;
 }
 
-.genko-cover::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 24px;
-  width: 1px;
-  background: rgba(147,75,73,.75);
+.frame-card:hover {
+  border-color: rgba(147, 75, 73, .75);
+  transform: translateY(-3px);
 }
 
-.genko-cover::after {
-  content: "TSUKIYADO / 001";
-  position: absolute;
-  bottom: 12px;
-  left: 15px;
-  font: 9px "Cormorant Garamond", serif;
-  color: #928576;
-  letter-spacing: .2em;
+.frame-card.hidden {
+  display: none;
 }
 
-.cover-writing {
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 0;
-  height: 100%;
-  justify-content: center;
-}
-
-.cover-column {
-  writing-mode: vertical-rl;
-  width: 30px;
-  font-size: 26px;
-  line-height: 1.5;
-  letter-spacing: 0.5em;
-  color: #d3c5b1;
-  text-align: center;
-}
-
-.cover-column.red { color: var(--red); }
-.gentian-photo {
-  margin: 28px 0 32px;
-  width: 100%;
-}
-
-.gentian-photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  object-fit: cover;
-  border-radius: 2px;
-  border: 1px solid var(--border);
-  filter: brightness(0.92) contrast(1.04);
-}
-
-.gentian-photo figcaption {
-  margin-top: 10px;
-  font-size: 12px;
-  line-height: 1.9;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  text-align: right;
-}
-/* 角色照片 */
-.portrait {
-  width: 150px;
-  height: 190px;
-  margin: 0 auto 1.5rem;
+.frame-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid rgba(180, 160, 130, 0.4);
-  background: #1a1918;
+  background: var(--paper2);
+  border: 1px solid rgba(198, 180, 151, .22);
 }
 
-.portrait img {
+.frame-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
   display: block;
+  transition: transform .45s ease, filter .45s ease;
 }
 
-/* 人物卡片 */
-.characters {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.person {
-  min-height: 340px;
-  padding: 28px 24px;
-  background: #181613;
-  border: 1px solid var(--border);
-  position: relative;
-  transition: .3s;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.person:hover {
-  border-color: rgba(147,75,73,.7);
-  transform: translateY(-3px);
-}
-
-.person::after {
-  content: "";
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  border: 1px solid rgba(207,190,164,.08);
-  border-radius: 50%;
-  right: -75px;
-  bottom: -75px;
-}
-
-.person .symbol {
-  font: 42px "Cormorant Garamond", serif;
-  margin-bottom: 45px;
-}
-
-.person h3 {
-  font-size: 20px;
-  font-weight: 400;
-  margin: 0 0 7px;
-  text-align: center;
-}
-
-.person .roman {
-  font: 12px "Cormorant Garamond", serif;
-  color: var(--muted);
-  letter-spacing: .2em;
-  text-align: center;
-}
-
-.person .flower {
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.person .desc {
-  margin-top: 15px;
-  font-size: 12px;
-}
-
-.person.red .symbol { color: var(--red); }
-.person.black .symbol { color: #77716d; }
-.person.moon .symbol { color: var(--silver); }
-
-.character-quote {
-  margin: 24px 0 0;
-  padding: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: center;
-}
-
-.character-quote p {
-  margin: 0 0 24px;
-  text-align: center;
-}
-
-.character-quote footer {
-  width: auto;
-  margin: 0;
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-align: center;
-}
-.portrait-link {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 1.5rem;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.portrait-link .portrait {
-  margin: 0;
-  transition: .3s ease;
-}
-
-.portrait-link:hover .portrait {
-  border-color: var(--red);
+.frame-card:hover .frame-media img {
   transform: scale(1.03);
 }
 
-/* 直式原稿頁 */
-.manuscript-layout {
-  display: grid;
-  grid-template-columns: 1fr 240px;
-  gap: 60px;
-  align-items: center;
-}
-
-.manuscript-text {
-  max-width: 480px;
-}
-
-.manuscript-text p {
-  line-height: 2.7;
-}
-
-.manuscript-sheet {
-  width: 220px;
-  height: 410px;
-  justify-self: center;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, rgba(198,180,151,.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(198,180,151,.25) 1px, transparent 1px);
-  background-size: 26px 26px;
-  border: 1px solid rgba(198,180,151,.3);
-  position: relative;
-  padding: 24px;
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: center;
-  gap: 0;
-}
-
-.manuscript-sheet::before {
-  content: "";
+.frame-code {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 20px;
-  width: 1px;
-  background: rgba(147,75,73,.7);
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  background: rgba(17, 17, 16, .78);
+  border: 1px solid rgba(207, 190, 164, .22);
+  color: var(--white);
+  font: 10px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
 }
 
-.manuscript-sheet span {
-  width: 26px;
-  font-size: 12px;
-  line-height: 26px;
-  writing-mode: vertical-rl;
-  color: #c8bba8;
-}
-
-/* 年表 */
-/* ===== Chronology Timeline ===== */
-
-.timeline {
-  position: relative;
-  margin: 48px 0 80px;
-  padding-left: 24px;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
-  background: var(--border);
-}
-
-.timeline-item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 28px;
-  padding: 0 0 42px 30px;
-}
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -24px;
-  top: 6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--red);
-  border: 2px solid var(--black);
-  box-shadow: 0 0 0 1px var(--red);
-  z-index: 1;
-}
-
-.timeline-item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-age {
+.frame-meta {
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding-top: 3px;
-  color: var(--muted);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 13px;
-  letter-spacing: 1.5px;
+  gap: 6px;
 }
 
-.timeline-age span:last-child {
-  font-family: "Noto Serif TC", serif;
-  font-size: 11px;
-  letter-spacing: .5px;
-  color: var(--muted);
+.frame-tag {
+  font: 11px "Cormorant Garamond", serif;
+  letter-spacing: .22em;
+  color: var(--red);
 }
 
-.timeline-content {
-  min-width: 0;
-}
-
-.timeline-content h3 {
-  margin: 10px 0 9px;
-  color: var(--white);
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 1px;
-}
-
-.timeline-content p {
+.frame-title {
   margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 2;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: .12em;
 }
 
-.timeline-tag {
-  display: inline-block;
-  padding: 3px 9px;
+.frame-caption {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* 燈箱檢視器 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 9, 0.88);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-box {
+  width: min(880px, 96vw);
+  max-height: 90vh;
+  background: var(--panel);
   border: 1px solid var(--border);
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: var(--muted);
+  box-shadow: 0 30px 90px #000;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  overflow: hidden;
+  position: relative;
 }
 
-.tag-tsukiyado {
-  color: #c18b83;
-  border-color: rgba(193, 139, 131, .35);
-}
-
-.tag-daily {
-  color: #b8aa8c;
-  border-color: rgba(184, 170, 140, .35);
-}
-
-.tag-anime {
-  color: #a3a9b8;
-  border-color: rgba(163, 169, 184, .35);
-}
-
-.tag-beast {
-  color: #b58b9e;
-  border-color: rgba(181, 139, 158, .4);
-}
-
-/* ===== BEAST AU ===== */
-
-.beast-section {
-  margin-top: 100px;
-  padding-top: 45px;
-  border-top: 1px solid var(--border);
-}
-
-.beast-heading {
+.lightbox-img-wrap {
+  background: #141312;
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 12px;
+  justify-content: center;
+  padding: 20px;
+  min-height: 320px;
 }
 
-.beast-heading .num {
-  color: var(--red);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 28px;
-}
-
-.beast-heading h2 {
-  margin: 0;
-  color: var(--white);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 28px;
-  font-weight: 400;
-  letter-spacing: 3px;
-}
-
-.beast-heading .en {
+.lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
   display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 11px;
-  letter-spacing: 2px;
 }
 
-.beast-timeline {
-  margin-top: 35px;
+.lightbox-info {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--border);
 }
 
-/* ===== Mobile ===== */
-
-@media (max-width: 650px) {
-  .timeline {
-    padding-left: 18px;
-  }
-
-  .timeline-item {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding-left: 25px;
-    padding-bottom: 35px;
-  }
-
-  .timeline-item::before {
-    left: -18px;
-  }
-
-  .timeline-age {
-    gap: 4px;
-  }
-
-  .timeline-content h3 {
-    font-size: 17px;
-  }
-}
-/* ===== Timeline 時間軸節點 ===== */
-
-.timeline-group {
-  position: relative;
-  padding-left: 30px;
-  margin-bottom: 64px;
-}
-
-/* 時間軸主線 */
-.timeline-group::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 12px;
-  bottom: 0;
-  width: 1px;
-  background: var(--border);
-}
-
-/* 每個事件 */
-.timeline-item {
-  position: relative;
-  padding: 0 0 32px 24px;
-  margin: 0;
-}
-
-/* 事件圓點 */
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -30px;
-  top: 7px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--red);
-  border: 2px solid var(--black);
-  box-shadow: 0 0 0 1px var(--red);
-  z-index: 1;
-}
-
-/* 事件最後一項不需要額外留白 */
-.timeline-item:last-child {
-  padding-bottom: 0;
-}
-
-/* 分組標題 */
-.timeline-group > .date {
-  color: var(--red);
-  letter-spacing: 0.18em;
-  font-size: 11px;
-  margin-bottom: 10px;
-}
-
-.timeline-group > h3 {
-  margin-bottom: 8px;
-}
-
-/* 事件間距 */
-.timeline-content h3 {
-  margin-top: 5px;
-  margin-bottom: 10px;
-}
-
-/* 分組之間保留距離 */
-.timeline-group + .timeline-group {
-  margin-top: 56px;
-}
-/* 檔案 */
-.archive-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.archive-card {
-  min-height: 140px;
-  padding: 24px;
-  border: 1px solid var(--border);
-  background: #1b1817;
-  transition: .25s;
-}
-
-.archive-card:hover {
-  border-color: var(--red);
-}
-
-.archive-card .en {
-  color: var(--red);
-  font: 12px "Cormorant Garamond", serif;
-  letter-spacing: .25em;
-}
-
-.archive-card h3 {
-  font-size: 17px;
+.lightbox-info h2 {
+  margin: 8px 0 12px;
+  font-size: 20px;
   font-weight: 400;
-  margin: 12px 0 5px;
+  letter-spacing: .14em;
 }
 
-.archive-card p { margin: 0; }
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: rgba(17, 17, 16, .85);
+  border: 1px solid var(--border);
+  color: var(--white);
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lightbox-close:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
 
 footer {
   width: min(1200px, 90%);
@@ -1054,13 +526,61 @@ footer {
   letter-spacing: .25em;
 }
 
-@media(max-width: 760px) {
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lightbox-box {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .lightbox-info {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* 手機與平板窄螢幕自適應 */
+@media (max-width: 760px) {
+  .side-ambient {
+    width: 36px;
+    top: 116px;
+  }
+
+  .float-keyword {
+    font-size: 26px;
+    letter-spacing: 0.2em;
+  }
+
+  .float-poem {
+    font-size: 9px;
+    line-height: 1.75;
+    letter-spacing: 0.12em;
+  }
+
+  .kw-1 { top: 6%;  left: 8%; }
+  .kw-2 { top: 42%; left: 8%; }
+  .kw-3 { top: 74%; left: 8%; }
+  .kw-4 { top: 10%; right: 8%; }
+  .kw-5 { top: 46%; right: 8%; }
+  .kw-6 { top: 70%; right: 8%; }
+
+  .poem-1 { top: 18%; left: 52%; }
+  .poem-2 { top: 56%; left: 48%; }
+  .poem-3 { top: 26%; right: 48%; }
+
   header {
     height: auto;
-    padding: 18px 5%;
+    padding: 16px 5%;
     align-items: flex-start;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 20px;
   }
 
   nav {
@@ -1069,100 +589,140 @@ footer {
     gap: 4px;
   }
 
-  nav button { font-size: 10px; }
+  nav a {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
 
   .shell {
-    width: 94%;
-    margin: 22px auto 40px;
+    width: 92%;
+    margin: 20px auto 36px;
+    min-height: auto;
   }
 
-  .page {
-    padding: 65px 7% 45px;
+  .page-wrap {
+    padding: 40px 6% 36px;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    padding-bottom: 20px;
+  .page-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
   }
 
- @media (max-width: 760px) {
-  /* 1. 短標題、引言、詩句署名改用 balance，讓每行字數平均、不會只剩一兩個字 */
-  .eyebrow,
-  .page-head h2,
-  .character-quote p,
-  .poem-author {
-    text-wrap: balance;
+  .page-head .num {
+    font-size: 26px;
   }
 
-  /* 2. 手機版靠左長文放寬斷行規則，避免 strict 在窄螢幕造成右側參差太嚴重 */
-  .timeline-content p,
-  .manuscript-text p,
-  .archive-card p {
-    text-wrap: pretty;
+  .page-head h1 {
+    font-size: 19px;
+  }
+
+  .page-head .back-link {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  p {
+    font-size: 12.5px;
+    line-height: 2.05;
     line-break: auto;
-    word-break: normal;
   }
 
-  /* 3. 若手機版某些寫死的 <br> 造成奇怪折行，可選擇性讓純文字段落自然重排（詩句、引言建議保留 <br>） */
-  .manuscript-text p br {
+  .archive-toolbar {
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+
+  .filter-group {
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 6px 11px;
+    font-size: 10.5px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .frame-card {
+    padding: 12px 12px 16px;
+  }
+
+  .frame-title {
+    font-size: 15px;
+  }
+
+  .lightbox {
+    padding: 14px;
+  }
+
+  .lightbox-box {
+    width: 100%;
+    max-height: 92vh;
+  }
+
+  .lightbox-img-wrap {
+    min-height: 220px;
+    padding: 12px;
+  }
+
+  .lightbox-img-wrap img {
+    max-height: 48vh;
+  }
+
+  .lightbox-info {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .lightbox-info h2 {
+    font-size: 17px;
+    margin: 6px 0 8px;
+  }
+
+  .page-head .en,
+  .shell::before {
+    display: none;
+  }
+
+  footer {
+    width: 92%;
+    margin: -10px auto 26px;
+    font-size: 9px;
+    letter-spacing: .16em;
+  }
+}
+
+/* 超小螢幕收斂左右漂浮字 */
+@media (max-width: 420px) {
+  .side-ambient {
+    width: 24px;
+  }
+
+  .float-keyword {
+    font-size: 20px;
+    letter-spacing: 0.16em;
+  }
+
+  .float-poem {
     display: none;
   }
 }
-
-
-
- 
-
-  .genko-cover {
-    width: 230px;
-    height: 410px;
-  }
-
-  .characters { grid-template-columns: 1fr; }
-
-  .person { min-height: 250px; }
-
-  .manuscript-layout {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .archive-grid { grid-template-columns: 1fr; }
-
-  .page-head .en { display: none; }
-
-  footer {
-    width: 94%;
-    font-size: 9px;
-  }
-  
-}
-.archive-card-link {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-/* 減少段落結尾單字落單（支援現代瀏覽器） */
-p,
-.character-quote p,
-.character-quote footer,
-.relation-item p,
-.ability p,
-.ability-limit {
-  text-wrap: pretty;
-  line-break: strict;
-  overflow-wrap: break-word;
-}
-
 </style>
 </head>
 
 <body>
 <!-- 左側漂浮文字 -->
 <div class="side-ambient left" aria-hidden="true">
-  <span class="float-keyword  kw-4">月に吠える</span>
-  <span class="float-keyword  kw-2">少女X</span>
+  <span class="float-keyword kw-4">月に吠える</span>
+  <span class="float-keyword kw-2">少女X</span>
   <span class="float-keyword accent kw-3">滿月</span>
 
   <div class="float-poem poem-1">
@@ -1183,7 +743,7 @@ p,
 <div class="side-ambient right" aria-hidden="true">
   <span class="float-keyword accent kw-1">黑貓</span>
   <span class="float-keyword accent kw-5">玫瑰</span>
-  <span class="float-keyword  kw-6">汚れつちまつた悲しみに</span>
+  <span class="float-keyword kw-6">汚れつちまつた悲しみに</span>
 
   <div class="float-poem poem-3">
     汚れつちまつた悲しみに<br>
@@ -1192,6 +752,7 @@ p,
     &emsp;&emsp;今日も風さへ吹きすぎる
   </div>
 </div>
+
 <header>
   <div class="brand">
     <span class="brand-name">月宿</span>
@@ -1199,766 +760,225 @@ p,
   </div>
 
   <nav>
-    <button class="active" data-page="home">序章</button>
-    <button data-page="characters">人物</button>
-    <button data-page="relation">關係</button>
-    <button data-page="timeline">年表</button>
-    <button data-page="archive">檔案</button>
+    <a href="index.html#home">序章</a>
+    <a href="index.html#characters">人物</a>
+    <a href="index.html#relation">關係</a>
+    <a href="index.html#timeline">年表</a>
+    <a href="index.html#archive" class="active">檔案</a>
   </nav>
 </header>
 
 <div class="shell">
-
-<!-- HOME -->
-  <section class="page active" id="home">
-    <div class="hero">
-      <div class="hero-visual">
-        <img src="images/12121.png" alt="月宿 Banner 主視覺">
-      </div>
-
-      <div class="hero-copy">
-        <!-- 左側：維持原位 -->
-        <div class="hero-title-block">
-          <div class="eyebrow">夏夜方央已曉天，月宿雲何處。</div>
-          <h1>月宿</h1>
-          <div class="subtitle">TSUKIYADO</div>
-        </div>
-
-        <!-- 右側：詩句與標記 -->
-        <div class="hero-right">
-          <div class="intro">
-            <p class="poem-lines">
-              夏の夜は&emsp;まだ宵ながら<br>
-              明けぬるを&emsp;雲のいづこに<br>
-              月宿るらむ
-            </p>
-            <div class="poem-author">——百人一首 第三十六首 清原深養父</div>
-          </div>
-
-          <div class="hero-mark">
-            ROSE / BLACK CAT / MOON
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
- <!--
-      <div class="genko-cover">
-  <div class="cover-writing">
-    <div class="cover-column">月宿記錄</div>
-  </div>
-</div>
-    </div>
-  </section>
--->
-  <!-- CHARACTERS -->
-  <section class="page" id="characters">
+  <main class="page-wrap">
     <div class="page-head">
-      <span class="num">01</span>
-      <h2>人物檔案</h2>
-      <span class="en">CHARACTER INDEX</span>
+      <span class="num">04-C</span>
+      <h1>昔日影像</h1>
+      <span class="en">PAST RELICS</span>
+      <a href="index.html#archive" class="back-link">← 返回資料檔案</a>
     </div>
 
-    <div class="characters">
-      <article class="person black">
-        <a href="naru.html" class="portrait-link">
-          <div class="portrait">
-            <img src="images/naru.png" alt="空木鳴">
-          </div>
-        </a>
-        <h3>空木 鳴</h3>
-        <div class="roman">UTSUROKI NARU</div>
-        <blockquote class="character-quote">
-          <p>
-            「無法飛翔的他墜入了滿是棘刺的花園。<br>
-            即使是身處荊棘，他仍嚮往著蔚藍的天空。」
-          </p>
-          <footer>
-            <small><i>——NARU『瑕疵品』<br>（繪本『少女X』）</i></small>
-          </footer>
-        </blockquote>
+    <div class="eyebrow">DARKROOM &amp; VISUAL RECORDS</div>
+    <p>
+      收錄立繪、插畫、角色設定等。<br>點擊任一影像即可放大檢視細節與收錄備註。
+    </p>
+
+    <div class="archive-toolbar">
+      <div class="filter-group" role="group" aria-label="影像分類篩選">
+        <button class="filter-btn active" data-filter="all">全部影像</button>
+        <button class="filter-btn" data-filter="portrait">角色立繪</button>
+        <button class="filter-btn" data-filter="illustration">視覺設計</button>
+        <button class="filter-btn" data-filter="darkroom">昔日留影</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- 卡片 1 -->
+      <article class="frame-card" data-category="portrait" data-title="空木 鳴 — 立繪紀錄" data-tag="PORTRAIT / 01" data-note="收錄於人物檔案，黑貓與荊棘意象的基準視覺。">
+        <div class="frame-media">
+          <img src="images/naru_full.png" alt="空木 鳴 立繪">
+          <span class="frame-code">FRAME 01</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">空木 鳴 — 基準立繪</h2>
+          <p class="frame-caption">角色設定圖。</p>
+        </div>
       </article>
 
-      <article class="person moon">
-        <a href="hagiwara.html" class="portrait-link">
-          <div class="portrait">
-            <img src="images/hagiwara.png" alt="萩原朔太郎">
-          </div>
-        </a>
-        <h3>萩原 朔太郎</h3>
-        <div class="roman">HAGIWARA SAKUTARO</div>
-
-        <blockquote class="character-quote">
-          <p>
-            「いつも、<br>
-              なぜおれはこれなんだ、<br>
-              犬よ、<br>
-              青白いふしあはせの犬よ。」
-          </p>
-          <footer>
-            <small><i>——萩原朔太郎「悲しい月夜」<br>（詩集『月に吠える』）</i></small>
-          </footer>
-        </blockquote>
+      <!-- 卡片 2 -->
+      <article class="frame-card" data-category="portrait" data-title="萩原 朔太郎 — 立繪紀錄" data-tag="PORTRAIT / 02" data-note="收錄於人物檔案，月夜與犬意象的視覺設定。">
+        <div class="frame-media">
+          <img src="images/hagiwara.png" alt="萩原 朔太郎 立繪">
+          <span class="frame-code">FRAME 02</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">萩原 朔太郎 — 基準立繪</h2>
+          <p class="frame-caption">人物神情與整體色調參考。</p>
+        </div>
       </article>
 
-      <article class="person red">
-        <a href="chuya.html" class="portrait-link">
-          <div class="portrait">
-            <img src="images/20261122-5.png" alt="中原中也">
-          </div>
-        </a>
-        <h3>中原 中也</h3>
-        <div class="roman">NAKAHARA CHUYA</div>
+      <!-- 卡片 3 -->
+      <article class="frame-card" data-category="darkroom" data-title="中原 中也 — 立繪紀錄" data-tag="PORTRAIT / 03" data-note="玫瑰花叢中的他。">
+        <div class="frame-media">
+          <img src="images/20261122-2.png" alt="中原 中也 立繪">
+          <span class="frame-code">FRAME 03</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">花叢中的他</h2>
+          <p class="frame-caption"></p>
+        </div>
+      </article>
 
-        <blockquote class="character-quote">
-          <p>
-            「汚れつちまつた悲しみに<br>
-            今日も小雪の降りかかる<br>
-            汚れつちまつた悲しみに<br>
-            今日も風さへ吹きすぎる」
-          </p>
-          <footer>
-            <small><i>——中原中也「汚れつちまつた悲しみに」<br>（詩集『山羊の歌』）</i></small>
-          </footer>
-        </blockquote>
+      <!-- 卡片 4 -->
+      <article class="frame-card" data-category="portrait" data-title="空木 鳴 — 立繪紀錄" data-tag="PORTRAIT / 04" data-note="高等部二年級。平時性格文靜，在熟人面前偶爾會做出令人出乎意料的言行。喜歡睡覺，休假時通常不特別安排活動。">
+        <div class="frame-media">
+          <img src="images/20261201.png" alt="空木 鳴 立繪">
+          <span class="frame-code">FRAME 04</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">空木 鳴 — 學園文豪.ver</h2>
+          <p class="frame-caption">櫻眞學園生徒名簿⑫</p>
+        </div>
+      </article>
+
+      <!-- 卡片 5 -->
+      <article class="frame-card" data-category="portrait" data-title="空木 鳴 — 立繪紀錄" data-tag="PORTRAIT / 05" data-note="「袖子裡可以藏糧食……」">
+        <div class="frame-media">
+          <img src="images/20261124-2.png" alt="空木 鳴 立繪">
+          <span class="frame-code">FRAME 05</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">空木 鳴 — 大正浪漫.ver</h2>
+          <p class="frame-caption">「袖子裡可以藏糧食……」</p>
+        </div>
+      </article>
+
+      <!-- 卡片 6 -->
+      <article class="frame-card" data-category="illustration" data-title="冒頭 テロップ — 04" data-tag="ILLUSTRATION / 06" data-note="三小隻 冒頭 テロップ">
+        <div class="frame-media">
+          <img src="images/12121.png" alt="插畫紀錄 06">
+          <span class="frame-code">FRAME 06</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">ILLUSTRATION</span>
+          <h2 class="frame-title">冒頭 テロップ</h2>
+          <p class="frame-caption"></p>
+        </div>
+      </article>
+
+      <!-- 卡片 7 -->
+      <article class="frame-card" data-category="darkroom" data-title="昔日留影 — 05" data-tag="DARKROOM / 07" data-note="我看到你了。">
+        <div class="frame-media">
+          <img src="images/20261111.png" alt="昔日留影 07">
+          <span class="frame-code">FRAME 07</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">目光所及</h2>
+          <p class="frame-caption">畫了兩人的眼睛。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 8 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 08" data-note="追蹤與情報支援型異能力，可標記目標並感知其位置、方向、距離及移動狀態，同時最多標記兩個目標。
+由於直接攻擊能力有限，空木鳴另有接受射擊及狙擊訓練，以補足作戰能力。
+而《少女X》是我自己的繪本，覺得很適合用在這個以作品為異能名的世界觀所以就這樣用ㄌ">
+        <div class="frame-media">
+          <img src="images/20261120.png" alt="昔日留影 08">
+          <span class="frame-code">FRAME 08</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">異能力《少女X》</h2>
+          <p class="frame-caption">「找──到你了。」</p>
+        </div>
+      </article>
+
+      <!-- 卡片 9 -->
+      <article class="frame-card" data-category="darkroom" data-title="月宿 — 昔日留影" data-tag="DARKROOM / 09" data-note="冬天就是要冷冷。">
+        <div class="frame-media">
+          <img src="images/20261121.png" alt="昔日留影 09">
+          <span class="frame-code">FRAME 09</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">冬日點心</h2>
+          <p class="frame-caption">「 你吃有餡饅頭，我吃鯛魚燒。」</p>
+        </div>
+      </article>
+
+      <!-- 卡片 10 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 10" data-note="手上的玫瑰是要給那個人ㄉ……路過花店時覺得玫瑰很像他所以就跑去買了。">
+        <div class="frame-media">
+          <img src="images/20261124.png" alt="昔日留影 10">
+          <span class="frame-code">FRAME 10</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">意外的禮物</h2>
+          <p class="frame-caption">「工作結束後的禮物。」</p>
+        </div>
+      </article>
+
+      <!-- 卡片 11 -->
+      <article class="frame-card" data-category="darkroom" data-title="中原中也 — 昔日留影" data-tag="DARKROOM / 11" data-note="「你怎麼臉紅了。」">
+        <div class="frame-media">
+          <img src="images/22.png" alt="昔日留影 11">
+          <span class="frame-code">FRAME 11</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">chu chu chu</h2>
+          <p class="frame-caption">❤❤❤</p>
+        </div>
+      </article>
+
+      <!-- 卡片 12 -->
+      <article class="frame-card" data-category="darkroom" data-title="昔日留影 — 12" data-tag="DARKROOM / 12" data-note="「偷偷牽手應該沒人發現吧！」">
+        <div class="frame-media">
+          <img src="images/20261128-2.png" alt="昔日留影 12">
+          <span class="frame-code">FRAME 12</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">偷偷牽手</h2>
+          <p class="frame-caption">「偷偷牽手應該沒人發現吧！」</p>
+        </div>
+      </article>
+
+      <!-- 卡片 13 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 13" data-note="空木鳴、16歲、因為供起來的仙貝被某人吃掉與他大吵一架">
+        <div class="frame-media">
+          <img src="images/20261128-3.png" alt="昔日留影 13">
+          <span class="frame-code">FRAME 13</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">仙貝事變</h2>
+          <p class="frame-caption">「你給我吐出來！」<br>「我最討厭你了」<br>「我不要你的仙貝這不是原本的那個了。」</p>
+        </div>
+      </article>
+
+      <!-- 卡片 14 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 14" data-note="不要跟他說喔，要保密喔！">
+        <div class="frame-media">
+          <img src="images/20261208.png" alt="昔日留影 14">
+          <span class="frame-code">FRAME 14</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">偷偷穿</h2>
+          <p class="frame-caption">今天偷穿他的衣服……</p>
+        </div>
       </article>
     </div>
-  </section>
-
-<!-- GENTIAN / UNSPOKEN -->
-<section class="page" id="relation">
-  <div class="page-head">
-    <span class="num">02</span>
-    <h2>交錯與落差</h2>
-    <span class="en">GENTIAN · UNSPOKEN</span>
-  </div>
-
-  <div class="relation-body" style="max-width: 720px; margin: 0 auto;">
-    <div class="eyebrow">GENTIAN · COGNITIVE PARALLAX</div>
-    <h2 style="font-weight:400;line-height:1.8">
-      龍膽（Gentian）<br>
-      「悲しんでいるあなたを愛する」<br>——我愛著悲傷中的你。
-    </h2>
-
-    <p class="flower-note">
-      不過比起「悲しんでいるあなたを愛する」我更想說「悲しんでいるあなたも愛する」，不管是開心的你、鬧脾氣的你、疲倦的你、難過的你、不知所措的你，我都喜歡。
-    </p>
-
-    <figure class="gentian-photo">
-      <img src="images/20261111.png" alt="龍膽花照片">
-      <figcaption>
-        「幸福なんだ、世の煩わづらひのすべてを忘れて、<br>
-        いかなることとも知らないで、私は<br>
-        おまへに尽せるんだから幸福だ！」<br>
-        ——中原中也『無題』（詩集『山羊の歌』所収）
-      </figcaption>
-    </figure>
-
-    <p>
-      中也和鳴之間有一種很微妙的認知落差：<br>
-      鳴最初認識的，是加入港黑之後的中也。<br>
-      她只知道中也是森親自招攬的人，年紀比自己大一些，實力似乎非常強。<br>
-      除此之外，她對中也過去的經歷幾乎一無所知。<br>
-      羊、荒霸吐、研缽街爆炸，以及他與太宰之間的糾葛，都不在她的認知範圍內。
-      <br>鳴曾在頂樓看見獨自待著的中也，察覺他似乎有些難過，便隨手把糖果丟給了他。她不知道中也當時在想什麼，也不清楚他經歷了什麼，只是覺得他看起來心情不太好。
-      
-    </p>
-
-    <p>
-      鳴知道中也的脾氣、溫柔、責任感，也看過他疲憊、受傷、脆弱的時候。<br>
-      可是中也所熟悉的鳴，始終是那個可靠、能完成工作，也會跟他鬥嘴和惡作劇的人。他知道她會累，卻不知道她為什麼連累了都不願停下來。<br>
-      西方鎮壓期間，鳴在港黑與西方兩邊奔波，只能在車上補眠。中也勸她不用把自己弄得這麼累，她仍然回答「沒問題」。<br>
-      中也看見了疲勞，卻還沒完全理解她背後「有用／無用」的問題。
-    </p>
-
-    <p>
-      她把自己能不能繼續派上用場，和自己是否應該繼續留下來連在一起。即使什麼都不做也能被珍惜這件事，她很難真正相信。
-    </p>
-
-    <p>
-      所以中也越接近她，越會發現自己喜歡的這個人，還有一個他不熟悉的世界。<br>
-      中也想知道她難受的時候是什麼樣子，想理解她不願意展露的部分。<br>
-      他希望自己能成為她可以放心露出脆弱的人，卻也逐漸意識到，自己不能只憑著喜歡就認為已經理解她。
-    </p>
-  </div>
-</section>
-
-<!-- ===== 時間年表 ===== -->
-<section class="page" id="timeline">
-  <div class="page-head">
-    <span class="num">03</span>
-    <h2>時間年表</h2>
-    <span class="en">CHRONOLOGY</span>
-  </div>
-
-  <div class="timeline">
-
-    <!-- 童年 -->
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>9.5 YEARS AGO</span>
-        <span>鳴 8.5｜萩原 10.5</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">跟屁蟲</span>
-        <h3>貧民窟初遇</h3>
-        <p>空木鳴與萩原朔太郎在相似的貧民窟環境中相識。<br>
-          深知挨餓滋味的萩原，偶爾會將自己弄到的食物分給鳴；鳴不會直接開口討食物，只是默默跟在萩原身後，走到哪跟到哪。
-          <br>久而久之萩原這才驚覺自己不過分了幾次吃食，便莫名多出了一個「小跟屁蟲」。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>9 YEARS AGO</span>
-        <span>鳴 9｜萩原 11</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">跟屁蟲</span>
-        <h3>人販子事件</h3>
-        <p>鳴某天遭人販子追趕，她本能地循著一直以來能感知到的方向，一路跑到萩原身後躲藏。
-          <br>萩原原還疑惑她如何準確找到自己，直到人販子追上來。
-          <br>為了保護鳴，萩原在外人面前發動了異能；然而這一幕恰好被港口黑幫成員目擊，也讓黑幫對萩原產生了興趣。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>9 YEARS AGO</span>
-        <span>鳴 9｜萩原 11</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">跟屁蟲</span>
-        <h3>加入港口黑手黨</h3>
-        <p>萩原因展現異能被帶入港黑，他的跟屁蟲鳴也自然同行。
-          <br>萩原被帶往森鷗外的私人辦公室會面，原本待在一樓的空木鳴卻在無人引路、也未曾詢問的情況下，一路精準跑上樓並直接伸手嘗試打開上鎖的辦公室門。
-          <br>面對追上來眾人的驚訝追問，她只自然地回答「萩原老師在裡面啊」。
-          <br>這個純粹憑藉位置感知做出的舉動，成功引起了森鷗外的興趣，也讓港黑意識到她很可能同樣擁有異能。
-          <br>兩人隨後正式加入港口黑手黨，後來被安排在紅葉的部門。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>9 YEARS AGO</span>
-        <span>鳴 9｜萩原 11</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">跟屁蟲</span>
-        <h3>各自適應與訓練</h3>
-        <p>進入港黑後，兩人開始了截然不同的日常。<br>
-          萩原率先在拷問部做事，同時暗中執行森鷗外指派的任務；年紀尚小的鳴則尚未正式開始接任務，主要留在組織內接受槍械射擊與異能運用的基礎訓練，為日後的行動做準備。
-          </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>APPROX. 7 YEARS AGO</span>
-        <span>鳴 11｜萩原 13</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>森鷗外接任首領</h3>
-        <p>港口黑手黨首領更替。<br>
-          萩原與鳴作為森鷗外在繼位前就提前布局的培養對象，隨著森上位而正式在港黑站穩腳跟。
-        </p>
-      </div>
-    </div>
-
-    <!-- 中也加入港黑 -->
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>7 YEARS AGO</span>
-        <span>中也 15</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>《太宰、中也、十五歲》</h3>
-        <p>中也與太宰相遇，並捲入羊與港口黑手黨之間的事件。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>7 YEARS AGO</span>
-        <span>鳴 11｜萩原 13｜中也 15</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-trio">港黑三小隻</span>
-        <h3>嘿咻嘿咻事件</h3>
-        <p>
-          太宰早已取得中也使用過的物品，
-          此時太宰只說了句「找個人」，並將其交給鳴作為異能訓練。
-          鳴透過異能《少女X》帶路，找到遭羊的成員刺傷的中也。
-        </p>
-        <p>
-          太宰與中也談妥加入港口黑手黨的條件後，便帶著其他人離開。
-          留下萩原與鳴，兩人一起將中也「嘿咻嘿咻」地搬回港黑。
-        </p>
-        <p>
-          中也正式加入港口黑手黨，成為紅葉的部下。
-          紅葉隨後安排他認識同部門的萩原與鳴，三人第一次正式見面。
-        </p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>7 YEARS AGO</span>
-        <span>中也 15</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-trio">港黑三小隻</span>
-        <h3>中也置裝日</h3>
-        <p>紅葉見鳴常練槍、萩原忙於訓練與拷問部事務，便藉替中也置裝之名讓三人出門放風。
-          <br>萩原考量尺寸與活動性搭配了外套、上衣、褲子與鞋子，鳴則憑直覺挑了黑色頸鏈，又看中一件偏小卻堅持「很酷」的外套，在兩人勸說與中也無奈妥協下全數買單。
-          <br>三人返抵港黑向紅葉回報，也藉此難得離開訓練與工作的節奏。</p>
-      </div>
-    </div>
-
-      <div class="timeline-item">
-      <div class="timeline-age">
-        <span>7 YEARS AGO</span>
-        <span>鳴 11｜中也 15</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-trio">月宿</span>
-        <h3>訓練場</h3>
-        <p>中也逐漸注意到鳴並不是被人強迫訓練，而是自己主動投入大量時間。
-          她知道自己的異能缺少什麼，因此會主動補足。
-          中也後來也開始針對她的不足提供實戰性的近身防身訓練。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>7 YEARS AGO</span>
-        <span>鳴 11｜萩原 13｜中也 15</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-trio">港黑三小隻</span>
-        <h3>撞球館初訪</h3>
-        <p>萩原首次帶鳴來到撞球館，恰巧遇見正在打球的中也。
-          <br>鳴一邊稱讚中也球技很酷，一邊卻理所當然地認定「萩原老師打起來一定更酷」。
-          <br>在鳴的期待下，兩人隨即開局對決；一番你來我往後，萩原最終以一球之差惜敗。
-          <br>不服輸的鳴一臉正經地把責任全推給場地與球桌，甚至理直氣壯地指責中也「頭髮太長會影響球局」，讓中也哭笑不得，萩原則在一旁笑得合不攏嘴。</p>
-      </div>
-    </div>
-
-    <!-- 16歲 -->
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>6 YEARS AGO</span>
-        <span>中也 16</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>《STORM BRINGER》</h3>
-        <p>中也十六歲時的相關事件。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>6 YEARS AGO</span>
-        <span>鳴 12｜中也 16</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>中也開始借調鳴</h3>
-        <p>中也開始正式將鳴借調至自己的任務中。
-          <br>鳴的追蹤能力對尋找目標、確認位置與掌握行動十分實用，因此逐漸成為中也任務中的固定支援人員。
-          <br>鳴起初並不喜歡被中原中也從萩原身邊借走，但隨著合作次數增加，也逐漸習慣與中也一起執行任務。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>5 YEARS AGO</span>
-        <span>鳴 13｜中也 17</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>《被掉包的寶石》</h3>
-        <p>港黑外銷寶石前，鳴以異能《少女X》篩查出 12 顆主人非森鷗外的寶石，鑑定後確認皆為遭掉包的仿品。
-          <br>鳴循著仿品主人的位置感知帶路，與中也一同抓獲涉案男子；確認對方只是接受委託的執行者後，中也將人交由港黑審訊人員接手，繼續追查幕後主使。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>5 YEARS AGO</span>
-        <span>鳴 13｜萩原 15｜中也 17</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-trio">港黑三小隻</span>
-        <h3>中也生日</h3>
-        <p>鳴準備了一束四周簇擁著紅玫瑰，中間是一朵藍玫瑰的花束、紅酒、酒杯及唱片；萩原送上手套，三人一同吃晚餐。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>4 YEARS AGO</span>
-        <span>鳴 14｜中也 18</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>首次殺人</h3>
-        <p>鳴十四歲左右，首次留下殺人紀錄。<br>
-          當初鳴主動學習槍械，就是希望自己能夠獨立完成任務，不必永遠依靠萩原。<br>
-          對她而言，完成任務不只是服從命令，也是證明自己有能力在港黑立足的方式。
-
-        </p>
-      </div>
-    </div>
-
-        <!-- 18歲 -->
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>4 YEARS AGO</span>
-        <span>中也 18</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>太宰叛逃</h3>
-        <p>太宰離開港口黑手黨，中也升任幹部。</p>
-      </div>
-    </div>
-
-    <!-- 16歲日常 -->
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>2 YEARS AGO</span>
-        <span>鳴 16｜中也 20</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>水族館約會</h3>
-        <p>鳴想看海豚與水母，在萩原星期日有工作的情況下，中也答應陪她同行。
-          兩人逛了海豚池與水母館，到了當天，鳴看海豚看得出神，摸不到竟順手拍了拍中也的帽子；逛水母館時又把水母比作果凍；返程路上，鳴拿出在紀念品店挑的海豚吊飾送給中也，並笑著拍了拍他的帽頂說今天很開心。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>2 YEARS AGO</span>
-        <span>鳴 16｜中也 20</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>訓練場對練</h3>
-        <p>高強度對練結束後，中也也順手幫鳴調整重心與脫身動作。
-          <br>正當準備收隊離開時，鳴趁中也彎腰拿水瓶瞬間偷襲踢了一腳，隨後拔腿就跑，最終被中也抓著後衣領逮個正著。
-          <br>面對中也的質問，鳴只平靜回了一句「想踢」，臨走前還順勢抓著「下次不准再踢那裡」的語病追問其他地方是否可以，氣得中也哭笑不得卻又放慢腳步等她跟上。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>2 YEARS AGO</span>
-        <span>鳴 16｜萩原 18｜中也 20</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-trio">港黑三小隻</span>
-        <h3>情人節</h3>
-        <p>鳴陪苦惱送禮的樋口逛巧克力專賣店未果後，兩人轉而去體驗手作巧克力。
-          <br>鳴為萩原做了曼陀林造型的巧克力，並針對不愛甜食的中也挑了偏苦口味做成愛心形狀。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>2 YEARS AGO</span>
-        <span>鳴 16｜中也 20</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>仙貝事變</h3>
-        <p>鳴把萩原給的美味仙貝擺在櫃子上想留到生日「供起來」，卻被中也誤當成留給自己的直接吃掉。
-          <br>鳴委屈落淚直喊討厭，中也聽萩原道出原委後立刻出門，跑了三家店買回好幾包同款仙貝賠罪。
-          <br>找到生悶氣的鳴後，兩人一邊拌嘴、一邊別扭地收下心意並道謝，這場「仙貝事變」才算落幕。</p>
-      </div>
-    </div>
-
-    <!-- 17歲 -->
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>1 YEAR AGO</span>
-        <span>鳴 17｜萩原 19｜中也 21</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-trio">港黑三小隻</span>
-        <h3>夏日祭典</h3>
-        <p>樋口替穿上深藍色牽牛花浴衣的鳴盤髮配飾，三人隨後前往夏日祭典會合。
-          <br>逛攤位時，鳴靠精準槍法在射氣球贏得大批獎品全塞給中也，又玩了套圈圈、撈金魚，中途還餵沒空的手拿東西的中也吃章魚燒。</p>
-      </div>
-    </div>
-
-
-
-    <!-- 原作後續 -->
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>6 MONTHS AGO</span>
-        <span>動畫開始前半年</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>西方鎮壓行動</h3>
-        <p>往返港黑與西方奔波期間，鳴為了「派上用場」與不替中也添麻煩而硬撐，甚至在睡過站自罰後私下服用莫達非尼維持清醒。
-          中也未察覺負荷異常，直到鳴在飯店地板昏睡未醒、追查出藥物並聽見她醒來仍先道歉與問他累不累，才正視問題的嚴重性；中也回想起她幼時泡在訓練場的模樣，開始重新審視她的努力。
-          鳴出院後履行承諾減少任務，看似好轉，卻仍悄悄把「好好休息、不讓中也擔心」當成另一項必須完成的任務。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>PRESENT / EPISODE 1</span>
-        <span>現在/動畫第一季</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-tsukiyado">月宿</span>
-        <h3>返回港口黑手黨總部</h3>
-        <p>西方鎮壓行動結束，兩人返回港口黑手黨。</p>
-      </div>
-    </div>
-
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>1–2 MONTHS LATER</span>
-        <span>鳴 18｜萩原 20｜中也 22</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>三社鼎立</h3>
-        <p>武裝偵探社、港口黑手黨與組合之間的事件。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>2–3 MONTHS LATER</span>
-        <span>鳴 18｜萩原 20｜中也 22</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>《DEAD APPLE》</h3>
-        <p>劇場版相關事件。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>3–4 MONTHS LATER</span>
-        <span>鳴 18｜萩原 20｜中也 22</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>共喰事件</h3>
-        <p>中也與亂步被吸入《書》後，卡爾叼著《書》跑走，鳴喊著追上去並一路找見坡；萩原放任她去追，自己則留在外面處理港黑事務。
-          <br>等待期間，鳴聽坡介紹小說並一起玩推理遊戲，即便亂步先出來、萩原也來電告知森鷗外已安全，鳴仍留下等中也。
-          <br>直到夜間中也終於從《書》裡脫困、尚不知外部局勢時，鳴直接先向他報了首領沒事的消息。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>APPROX. 6 MONTHS LATER</span>
-        <span>鳴 18｜萩原 20｜中也 22</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>天人五衰篇</h3>
-        <p>中也解除「污濁」後耗盡力氣倒在廢墟中央，太宰留下句話便逕自離去。
-          <br>鳴與萩原循跡趕到，撿起一旁的外套、手套與帽子後，熟練地一人抬腳、一人扶上半身，一路把打著輕呼嚕的中也搬回基地。
-          <br>中也醒來得知原委後對太宰氣得牙癢癢，嘴上嫌棄幹部被抬回來不像話、要求下次叫人，卻仍別開臉低聲道謝並補上一句辛苦了。</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-age">
-        <span>APPROX. 6 MONTHS LATER</span>
-        <span>鳴 18｜中也 22</span>
-      </div>
-      <div class="timeline-content">
-        <span class="timeline-tag tag-anime">動畫／原作</span>
-        <h3>港黑直升機接應任務</h3>
-        <p>中也與鳴乘直升機前往接應偵探社，萩原則留在港黑；鳴負責以《少女X》定位與警戒獵犬，中也出手壓制追兵。面對國木田跳機阻敵的決斷，鳴只冷靜評價其值得敬佩，隨後二人順利完成這趟接應任務。</p>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ===== BEAST AU ===== -->
-  <div class="beast-section">
-    <div class="beast-heading">
-      <span class="num">B</span>
-      <div>
-        <h2>BEAST</h2>
-        <span class="en">ANOTHER WORLDLINE</span>
-      </div>
-    </div>
-
-    <div class="timeline beast-timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-age">
-          <span>BEAST</span>
-          <span>時間未標記</span>
-        </div>
-        <div class="timeline-content">
-          <span class="timeline-tag tag-beast">BEAST</span>
-          <h3>太宰成為港口黑手黨首領</h3>
-          <p>BEAST 世界線的起點，芥川與敦走向與主線不同的立場。<br>
-          中原中也依森鷗外生前留下的請託擔任首領護衛。<br>
-          他依舊厭惡太宰，並不認同對方，只是忠於自己的責任，也不會拿港黑其他人的安危冒險；太宰則按自己的計畫行動，將中也排除在棋局之外，卻未替他安排好結局。</p></p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-age">
-          <span>BEAST</span>
-          <span>時間未標記</span>
-        </div>
-        <div class="timeline-content">
-          <span class="timeline-tag tag-beast">BEAST</span>
-          <h3>各自的秘密</h3>
-         <p>鳴、萩原與中也各自承擔著秘密，沒有交換任何情報。<br>
-          萩原察覺森鷗外之死有異，選擇暗中調查、不願讓兩人過早涉險；中也專注履行護衛職責，對兩人的行動一無所知；鳴則察覺萩原有所隱瞞，透過異能獨自拼湊出森的死與太宰的計畫。</p>
-      </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-age">
-          <span>BEAST</span>
-          <span>時間未標記</span>
-        </div>
-        <div class="timeline-content">
-          <span class="timeline-tag tag-beast">BEAST</span>
-          <h3>鳴尋找太宰</h3>
-          <p>鳴尊重一個人對生死的選擇，起初並不打算介入；直到她推理出「太宰一旦死去，中也會非常難過」，才決定出手。<br>
-          她走進首領辦公室，向太宰表明自己已知曉森先生與他的打算，沒有要求他活下來，只留下一句：「因為你會讓中也很難過，所以我討厭你。」
-          <br>此後，鳴開始密切跟蹤落單的太宰，試圖在最後一刻拉住他。</p>
-      </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-age">
-          <span>BEAST AU</span>
-          <span>時間未標記</span>
-        </div>
-        <div class="timeline-content">
-          <span class="timeline-tag tag-beast">BEAST</span>
-          <h3>天台事件</h3>
-          <p>太宰在天台向芥川與敦揭露計畫並向後赴死。<br>
-            一路跟蹤而來的鳴幾乎沒有思考便撲上前死死抓住他的腳踝，卻承受不住重量，兩人就這樣狼狽地墜落身亡。<br>
-          </p>
-      </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-age">
-          <span>BEAST AU</span>
-          <span>時間未標記</span>
-        </div>
-        <div class="timeline-content">
-          <span class="timeline-tag tag-beast">BEAST</span>
-          <h3>三人的後續</h3>
-          <p>現場痕跡調查揭露了殘酷的事實：水泥地上的摩擦痕、斷裂的指甲與腳踝抓痕，證明是鳴主動死抓著太宰不放才被拖下樓。<br>
-            萩原對中也點破了真相——鳴根本不是為了救太宰，而是怕太宰死後把爛攤子全留給中也，才想替他把人拉住。<br>
-          無法承受打擊的中也暴走並攻擊異能特務部隊，最終遭政府拘束，手裡只剩下萩原前來探視時轉交的黑貓吊飾，連一句遺言都沒有；萩原則被迫接下不想要的代理首領之位，一邊追查真相、維持組織，一邊暗中策劃劫獄，試圖將中也帶回來。</p>
-      </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ARCHIVE -->
-<section class="page" id="archive">
-  <div class="page-head">
-    <span class="num">04</span>
-    <h2>資料檔案</h2>
-    <span class="en">ARCHIVE INDEX</span>
-  </div>
-
-  <a href="WORLD SETTING.html" class="archive-card-link">
-  <div class="archive-grid">
-    <div class="archive-card">
-      <div class="en">WORLD SETTING</div>
-      <h3>世界觀</h3>
-      <p>組織、背景與世界設定。</p>
-    </div>
-  </a>
-
-    <div class="archive-card">
-      <div class="en">MANUSCRIPT NOTE</div>
-      <h3>手稿札記</h3>
-      <p>設定補充與待整理事項。</p>
-    </div>
-
-    <a href="ARCHIVAL FRAMES.html" class="archive-card-link">
-    <div class="archive-card">
-      <div class="en">PAST RELICS</div>
-      <h3>昔日影像</h3>
-      <p>立繪、插畫與角色設計。</p>
-    </div>
-    </a>
-
-    
-    <a href="REEL ARCHIVE.html" class="archive-card-link">
-    <div class="archive-card">
-      <div class="en">REEL ARCHIVE</div>
-      <h3>膠卷片段</h3>
-      <p>手書、角色動態或PV 預告。</p>
-    </div></a>
-    
-  </div>
-</section>
+  </main>
 </div>
 
-<footer>
-  <span>TSUKIYADO ARCHIVE</span>
-  <span>RECORD NO. 001 — 005</span>
-</footer>
-
-<script>
-  const navButtons = document.querySelectorAll('nav button');
-  const pages = document.querySelectorAll('.page');
-
-  function showPage(pageId) {
-    const targetPage = document.getElementById(pageId);
-    if (!targetPage) return;
-
-    navButtons.forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.page === pageId);
-    });
-
-    pages.forEach(page => {
-      page.classList.toggle('active', page.id === pageId);
-    });
-  }
-
-  navButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const pageId = btn.dataset.page;
-      showPage(pageId);
-      history.replaceState(null, '', '#' + pageId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash) {
-      showPage(hash);
-    }
-  });
-</script>
-
-</body>
-</html>
+<!-- 燈箱 -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-box" role="dialog" aria-modal="true
