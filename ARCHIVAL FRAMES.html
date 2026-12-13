@@ -496,6 +496,10 @@ p {
   letter-spacing: .14em;
 }
 
+#lightboxNote {
+  white-space: pre-line;
+}
+
 .lightbox-close {
   position: absolute;
   top: 14px;
@@ -981,4 +985,80 @@ footer {
 
 <!-- 燈箱 -->
 <div class="lightbox" id="lightbox" aria-hidden="true">
-  <div class="lightbox-box" role="dialog" aria-modal="true
+  <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="關閉">×</button>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <div class="lightbox-info">
+      <div>
+        <div class="frame-tag" id="lightboxTag"></div>
+        <h2 id="lightboxTitle"></h2>
+        <p id="lightboxNote"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>TSUKIYADO ARCHIVE — 04-C PAST RELICS</span>
+  <span>DARKROOM LOG</span>
+</footer>
+
+<script>
+(() => {
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.frame-card');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+
+      cards.forEach((card) => {
+        const category = card.dataset.category;
+        const match = filter === 'all' || category === filter;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTag = document.getElementById('lightboxTag');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxNote = document.getElementById('lightboxNote');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('.frame-media img');
+      lightboxImg.src = img ? img.getAttribute('src') : '';
+      lightboxImg.alt = card.dataset.title || '';
+      lightboxTag.textContent = card.dataset.tag || '';
+      lightboxTitle.textContent = card.dataset.title || '';
+      lightboxNote.textContent = card.dataset.note || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  }
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      closeLightbox();
+    }
+  });
+})();
+</script>
+</body>
+</html>
