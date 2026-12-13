@@ -28,6 +28,7 @@ body {
   font-family: "Noto Serif TC", serif;
   font-weight: 400;
   letter-spacing: .08em;
+  overflow-x: clip;
 }
 
 button { font-family: inherit; }
@@ -56,10 +57,11 @@ body::after {
   opacity: 0.12;
   filter: blur(0px);
 }
+
 /* 左右兩側漂浮文字容器（自動偵測主框架外的左右留白區域） */
 .side-ambient {
   position: fixed;
-  top: 74px; /* 避開頂部 header */
+  top: 74px;
   bottom: 0;
   width: max(120px, calc((100vw - min(1200px, 90vw)) / 2));
   pointer-events: none;
@@ -85,7 +87,7 @@ body::after {
 }
 
 .float-keyword.accent {
-  color: rgba(133, 10, 10, 0.329); /* 帶一點暗紅色調 */
+  color: rgba(133, 10, 10, 0.329);
 }
 
 /* 偏小字體：三段詩句引文 */
@@ -136,54 +138,23 @@ body::after {
   }
 }
 
-/* 當螢幕寬度不足以容納兩側留白時自動隱藏，不影響手機與小視窗閱讀 */
-/* 桌機寬螢幕：左右留白較寬，文字可較舒展 */
+/* 桌機中窄螢幕：左右留白較窄時縮小字體與欄寬 */
 @media (max-width: 1340px) and (min-width: 761px) {
   .side-ambient {
     width: 96px;
   }
 
   .float-keyword {
-    font-size: 17px;
-    letter-spacing: 0.32em;
+    font-size: 28px;
+    letter-spacing: 0.3em;
   }
 
   .float-poem {
-    font-size: 20px;
+    font-size: 16px;
     line-height: 1.9;
   }
 }
 
-/* 手機與窄螢幕：貼邊低調漂浮，避免遮擋主內容與點擊 */
-@media (max-width: 560px) {
-  .side-ambient {
-    width: 44px;
-    top: 84px;
-  }
-
-  .float-keyword {
-    font-size: 38px;
-    letter-spacing: 0.22em;
-    color: rgba(217, 208, 194, 0.11);
-  }
-
-  .float-keyword.accent {
-    color: rgba(133, 10, 10, 0.329);
-  }
-
-.float-poem {
-    font-size: 8.5px;
-    line-height: 1.7;
-    letter-spacing: 0.12em;
-    color: rgba(184, 175, 162, 0.082);
-  }
-
-  .kw-2 { top: 42%; left: 10%; }
-  .kw-5 { top: 44%; right: 10%; }
-  .poem-1 { top: 18%; left: 56%; }
-  .poem-2 { top: 58%; left: 14%; }
-  .poem-3 { top: 26%; right: 56%; }
-}
 /* 頂部 */
 header {
   height: 74px;
@@ -683,13 +654,45 @@ footer {
   }
 }
 
+/* 手機與平板窄螢幕自適應 */
 @media (max-width: 760px) {
+  .side-ambient {
+    width: 36px;
+    top: 116px;
+  }
+
+  .float-keyword {
+    font-size: 26px;
+    letter-spacing: 0.2em;
+  }
+
+  .float-poem {
+    font-size: 9px;
+    line-height: 1.75;
+    letter-spacing: 0.12em;
+  }
+
+  .kw-1 { top: 6%;  left: 8%; }
+  .kw-2 { top: 42%; left: 8%; }
+  .kw-3 { top: 74%; left: 8%; }
+  .kw-4 { top: 10%; right: 8%; }
+  .kw-5 { top: 46%; right: 8%; }
+  .kw-6 { top: 70%; right: 8%; }
+
+  .poem-1 { top: 18%; left: 52%; }
+  .poem-2 { top: 56%; left: 48%; }
+  .poem-3 { top: 26%; right: 48%; }
+
   header {
     height: auto;
-    padding: 18px 5%;
+    padding: 16px 5%;
     align-items: flex-start;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 20px;
   }
 
   nav {
@@ -698,20 +701,102 @@ footer {
     gap: 4px;
   }
 
-  nav a { font-size: 10px; }
+  nav a {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
 
   .shell {
-    width: 94%;
-    margin: 22px auto 40px;
+    width: 92%;
+    margin: 20px auto 36px;
+    min-height: auto;
   }
 
   .page-wrap {
-    padding: 56px 7% 42px;
+    padding: 40px 6% 36px;
+  }
+
+  .page-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+
+  .page-head .num {
+    font-size: 26px;
+  }
+
+  .page-head h1 {
+    font-size: 19px;
+  }
+
+  .page-head .back-link {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  .section-subhead h2 {
+    font-size: 16px;
+  }
+
+  p {
+    font-size: 12.5px;
+    line-height: 2.05;
   }
 
   .gallery-grid,
   .video-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .frame-card {
+    padding: 12px 12px 16px;
+  }
+
+  .frame-title {
+    font-size: 15px;
+  }
+
+  .lightbox {
+    padding: 14px;
+  }
+
+  .lightbox-box {
+    width: 100%;
+    max-height: 92vh;
+  }
+
+  .lightbox-media-wrap {
+    min-height: 220px;
+    padding: 12px;
+  }
+
+  .lightbox-media-wrap img,
+  .lightbox-media-wrap video {
+    max-height: 46vh;
+  }
+
+  .lightbox-info {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .lightbox-info h2 {
+    font-size: 17px;
+    margin: 6px 0 8px;
+  }
+
+  .lightbox-close {
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
   }
 
   .page-head .en,
@@ -721,8 +806,26 @@ footer {
   }
 
   footer {
-    width: 94%;
+    width: 92%;
+    margin: -10px auto 26px;
     font-size: 9px;
+    letter-spacing: .16em;
+  }
+}
+
+/* 超小螢幕（如 390px 以下）進一步收斂左右漂浮字 */
+@media (max-width: 420px) {
+  .side-ambient {
+    width: 24px;
+  }
+
+  .float-keyword {
+    font-size: 20px;
+    letter-spacing: 0.16em;
+  }
+
+  .float-poem {
+    display: none;
   }
 }
 </style>
@@ -731,8 +834,8 @@ footer {
 <body>
 <!-- 左側漂浮文字 -->
 <div class="side-ambient left" aria-hidden="true">
-  <span class="float-keyword  kw-4">月に吠える</span>
-  <span class="float-keyword  kw-2">少女X</span>
+  <span class="float-keyword kw-4">月に吠える</span>
+  <span class="float-keyword kw-2">少女X</span>
   <span class="float-keyword accent kw-3">滿月</span>
 
   <div class="float-poem poem-1">
@@ -753,7 +856,7 @@ footer {
 <div class="side-ambient right" aria-hidden="true">
   <span class="float-keyword accent kw-1">黑貓</span>
   <span class="float-keyword accent kw-5">玫瑰</span>
-  <span class="float-keyword  kw-6">汚れつちまつた悲しみに</span>
+  <span class="float-keyword kw-6">汚れつちまつた悲しみに</span>
 
   <div class="float-poem poem-3">
     汚れつちまつた悲しみに<br>
@@ -762,6 +865,7 @@ footer {
     &emsp;&emsp;今日も風さへ吹きすぎる
   </div>
 </div>
+
 <header>
   <div class="brand">
     <span class="brand-name">月宿</span>
@@ -780,12 +884,13 @@ footer {
 <div class="shell">
   <main class="page-wrap">
     <div class="page-head">
-      <span class="num">04-C</span>
+      <span class="num">04-D</span>
       <h1>膠卷片段</h1>
       <span class="en">FILM CUTS</span>
       <a href="index.html#archive" class="back-link">← 返回資料檔案</a>
     </div>
 
+    <section>
       <div class="eyebrow">FILM CUTS</div>
       <div class="section-subhead">
         <h2>膠卷片段</h2>
@@ -816,26 +921,6 @@ footer {
             <p class="frame-caption">第一次聽的時候就覺得chu後面要接ya</p>
           </div>
         </article>
-
-        <!-- 影片卡片 2（YouTube / 外部嵌入範例：請將 data-embed 換成你的 YouTube 嵌入網址） 
-        <article class="frame-card video-card"
-                 data-type="embed"
-                 data-embed="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                 data-title="映卷留影 — 手書與角色動態片段 02"
-                 data-tag="REEL / 02"
-                 data-note="若使用 YouTube 或外部影音連結，將 data-type 設為 embed，並把 data-embed 換成嵌入網址即可。">
-          <div class="frame-media">
-            <img src="images/1212.png" alt="角色動態片段 02 封面">
-            <span class="frame-code">REEL 02</span>
-            <div class="play-badge"><span class="play-icon"></span></div>
-            <span class="video-duration">02:45</span>
-          </div>
-          <div class="frame-meta">
-            <span class="frame-tag">ANIMATIC / STREAM</span>
-            <h3 class="frame-title">膠卷片段 — 手書與角色動態</h3>
-            <p class="frame-caption">支援嵌入 YouTube 影片或外部影音連結。</p>
-          </div>
-        </article>-->
       </div>
     </section>
   </main>
@@ -929,7 +1014,6 @@ footer {
   function closeLightbox() {
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
-    // 清空媒體容器以立即停止影片播放與音訊
     lbMediaWrap.innerHTML = '';
   }
 
