@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空木 鳴 — Character Record | 月宿</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #111110;
+  --panel: #191817;
+  --paper: #292622;
+  --paper2: #211f1c;
+  --white: #ebe1d2;
+  --muted: #887e73;
+  --red: rgb(175, 71, 67);
+  --silver: #beab92;
+  --border: rgba(207,190,164,.2);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:"Noto Serif TC",serif;font-weight:400;letter-spacing:.08em}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -10;
+  background-image: url("images/1212.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0.16;
+  filter: blur(0px);
+}
+/* 左右兩側漂浮文字容器（自動偵測主框架外的左右留白區域） */
+.side-ambient {
+  position: fixed;
+  top: 74px; /* 避開頂部 header */
+  bottom: 0;
+  width: max(120px, calc((100vw - min(1200px, 90vw)) / 2));
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  user-select: none;
+}
+
+.side-ambient.left { left: 0; }
+.side-ambient.right { right: 0; }
+
+/* 偏大字體：意象與異能力名稱 */
+.float-keyword {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+  font-size: 60px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  color: rgba(217, 208, 194, 0.11);
+  white-space: nowrap;
+  animation: driftSlow 11s ease-in-out infinite;
+}
+
+.float-keyword.accent {
+  color: rgba(133, 10, 10, 0.329); /* 帶一點暗紅色調 */
+}
+
+/* 偏小字體：三段詩句引文 */
+.float-poem {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: "Noto Serif TC", serif;
+  font-size: 21px;
+  line-height: 2.1;
+  letter-spacing: 0.24em;
+  color: rgba(184, 175, 162, 0.082);
+  white-space: nowrap;
+  animation: driftPoem 14s ease-in-out infinite;
+}
+
+/* 個別位置與時間差錯開，避免重疊或同時上下動 */
+.kw-1 { top: 8%;  left: 24%; animation-delay: 0s; }
+.kw-2 { top: 44%; left: 16%; animation-delay: -3.5s; }
+.kw-3 { top: 72%; left: 26%; animation-delay: -7s; }
+
+.kw-4 { top: 12%; right: 24%; animation-delay: -2s; }
+.kw-5 { top: 46%; right: 24%; animation-delay: -5.5s; }
+.kw-6 { top: 60%; right: 60%; animation-delay: -9s; }
+
+.poem-1 { top: 18%; left: 62%; animation-delay: -1.5s; }
+.poem-2 { top: 56%; left: 66%; animation-delay: -6s; }
+.poem-3 { top: 26%; right: 40%; animation-delay: -4s; }
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translateY(-16px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+}
+
+@keyframes driftPoem {
+  0%, 100% {
+    transform: translateY(14px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-14px);
+    opacity: 0.95;
+  }
+}
+
+/* 當螢幕寬度不足以容納兩側留白時自動隱藏，不影響手機與小視窗閱讀 */
+/* 桌機寬螢幕：左右留白較寬，文字可較舒展 */
+@media (max-width: 1340px) and (min-width: 761px) {
+  .side-ambient {
+    width: 96px;
+  }
+
+  .float-keyword {
+    font-size: 17px;
+    letter-spacing: 0.32em;
+  }
+
+  .float-poem {
+    font-size: 20px;
+    line-height: 1.9;
+  }
+}
+
+/* 手機與窄螢幕：貼邊低調漂浮，避免遮擋主內容與點擊 */
+@media (max-width: 560px) {
+  .side-ambient {
+    width: 44px;
+    top: 84px;
+  }
+
+  .float-keyword {
+    font-size: 38px;
+    letter-spacing: 0.22em;
+    color: rgba(217, 208, 194, 0.11);
+  }
+
+  .float-keyword.accent {
+    color: rgba(133, 10, 10, 0.329);
+  }
+
+.float-poem {
+    font-size: 8.5px;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+    color: rgba(184, 175, 162, 0.082);
+  }
+
+  .kw-2 { top: 42%; left: 10%; }
+  .kw-5 { top: 44%; right: 10%; }
+  .poem-1 { top: 18%; left: 56%; }
+  .poem-2 { top: 58%; left: 14%; }
+  .poem-3 { top: 26%; right: 56%; }
+}
+header{height:74px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(17,17,16,.96);position:relative;z-index:5}
+.brand{display:flex;align-items:baseline;gap:13px}
+.brand-name{font-size:22px;letter-spacing:.2em}
+.brand-en{font:12px "Cormorant Garamond",serif;letter-spacing:.25em;color:var(--muted)}
+.back{color:var(--muted);font-size:12px;letter-spacing:.15em;text-decoration:none;transition:color .25s}
+.back:hover{color:var(--white)}
+.shell{width:min(1120px,90%);margin:45px auto;border:1px solid var(--border);background:var(--panel);min-height:700px;position:relative;box-shadow:0 25px 80px #0008}
+.shell::before{content:"CONFIDENTIAL RECORD";position:absolute;top:19px;right:25px;font:10px "Cormorant Garamond",serif;color:#655c53;letter-spacing:.25em}
+main{padding:72px 8% 82px}
+.record-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:42px}
+.record-no{color:var(--red);font:34px "Cormorant Garamond",serif}
+.record-head h1{font-size:22px;font-weight:400;margin:0;letter-spacing:.18em}
+.record-head .en{margin-left:auto;color:var(--muted);font:12px "Cormorant Garamond",serif;letter-spacing:.2em}
+.profile{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:58px;align-items:start}
+
+/* 可點擊放大立繪框 */
+.portrait-frame{padding:12px;border:1px solid var(--border);background:var(--paper2);position:relative;cursor:zoom-in;transition:border-color .3s ease}
+.portrait-frame:hover{border-color:rgba(175, 71, 67, .8)}
+.portrait-frame::after{content:"NARU / 01";position:absolute;right:18px;bottom:17px;color:#d9d0c2aa;font:10px "Cormorant Garamond",serif;letter-spacing:.2em;text-shadow:0 1px 5px #000;pointer-events:none}
+.portrait-zoom-badge{position:absolute;left:18px;top:18px;padding:3px 8px;background:rgba(17,17,16,.74);border:1px solid var(--border);color:var(--white);font:10px "Cormorant Garamond",serif;letter-spacing:.18em;opacity:.85;transition:opacity .25s,border-color .25s;pointer-events:none;z-index:2}
+.portrait-frame:hover .portrait-zoom-badge{opacity:1;border-color:var(--red)}
+.portrait{width:100%;aspect-ratio:3/4;background:var(--paper);overflow:hidden}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .45s ease}
+.portrait-frame:hover .portrait img{transform:scale(1.03)}
+
+.portrait-note{display:flex;justify-content:space-between;margin-top:13px;color:var(--muted);font:11px "Cormorant Garamond",serif;letter-spacing:.18em}
+.identity .eyebrow{font:12px "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--red)}
+.identity h2{font-size:clamp(34px,5vw,52px);font-weight:400;letter-spacing:.2em;margin:13px 0 3px}
+.roman{font:14px "Cormorant Garamond",serif;color:var(--muted);letter-spacing:.3em}
+.quote{margin:34px 0 0;padding:20px 0 20px 22px;border-left:1px solid var(--red);color:#b8afa2;font-size:14px;line-height:2.2}
+.quote p{margin:0}
+.quote small{display:block;margin-top:12px;color:var(--muted);font:italic 12px "Cormorant Garamond",serif;letter-spacing:.12em}
+.rule{height:1px;background:var(--border);margin:48px 0 38px}
+.section-title{display:flex;align-items:baseline;gap:15px;margin:0 0 24px}
+.section-title .num{font:24px "Cormorant Garamond",serif;color:var(--red)}
+.section-title h3{font-size:16px;font-weight:400;letter-spacing:.2em;margin:0}
+.section-title .en{margin-left:auto;color:var(--muted);font:11px "Cormorant Garamond",serif;letter-spacing:.2em}
+.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--border);border-left:1px solid var(--border)}
+.data-item{padding:18px 22px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-height:92px}
+.data-item .label{display:block;color:var(--muted);font:11px "Cormorant Garamond",serif;letter-spacing:.2em;margin-bottom:10px}
+.data-item .value{font-size:14px;line-height:1.9;color:var(--white)}
+.ability{padding:26px 30px;background:var(--paper2);border:1px solid var(--border);position:relative}
+.ability-name{font-size:23px;letter-spacing:.18em;margin:0 0 5px;font-weight:400}
+.ability-en{font:12px "Cormorant Garamond",serif;color:var(--red);letter-spacing:.25em}
+.ability p{font-size:13px;line-height:2.3;color:#aaa092;margin:22px 0 0}
+.ability-limit{margin-top:20px;padding-top:17px;border-top:1px solid var(--border);font-size:12px;line-height:2.1;color:var(--muted)}
+.symbols{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.symbol-card{padding:22px;border:1px solid var(--border);background:var(--paper2);display:flex;align-items:center;gap:20px}
+.symbol{font-size:30px;color:var(--silver);width:42px;text-align:center}
+.symbol-card .name{font-size:14px}
+.symbol-card .sub{font:11px "Cormorant Garamond",serif;color:var(--muted);letter-spacing:.18em;margin-top:7px}
+footer.site-footer{border-top:1px solid var(--border);padding:22px 7%;display:flex;justify-content:space-between;color:#655c53;font:10px "Cormorant Garamond",serif;letter-spacing:.22em}
+
+/* 適中尺寸橫式燈箱（保留周圍呼吸空間） */
+.lightbox{position:fixed;inset:0;background:rgba(10,10,9,.88);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:36px 24px;animation:fadeIn .25s ease}
+.lightbox.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lightbox-box{position:relative;width:min(920px,84vw);max-height:84vh;background:var(--panel);border:1px solid var(--border);padding:16px 16px 14px;box-shadow:0 30px 90px #000;display:flex;flex-direction:column;align-items:center}
+.lightbox-img-wrap{width:100%;background:#141312;border:1px solid rgba(207,190,164,.14);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lightbox-img-wrap img{max-width:100%;max-height:70vh;object-fit:contain;display:block;user-select:none}
+.lightbox-caption{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:0 4px;font:11px "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--muted)}
+.lightbox-close{position:fixed;top:24px;right:28px;width:36px;height:36px;background:rgba(17,17,16,.85);border:1px solid var(--border);color:var(--white);font-size:18px;line-height:1;cursor:pointer;z-index:102;transition:border-color .25s,color .25s}
+.lightbox-close:hover{border-color:var(--red);color:var(--red)}
+
+@media(max-width:700px){
+ header{padding:0 5%}.brand-name{font-size:18px}.brand-en{display:none}
+ .shell{width:94%;margin:22px auto}.shell::before{font-size:8px;right:14px}
+ main{padding:65px 7% 55px}.record-head{gap:10px}.record-head h1{font-size:18px}.record-head .en{font-size:9px}
+ .profile{grid-template-columns:1fr;gap:32px}.portrait-frame{width:min(280px,85%);margin:auto}
+ .identity h2{font-size:38px}.data-grid,.symbols{grid-template-columns:1fr}
+ .data-item{min-height:auto}.section-title .en{font-size:9px}
+ .lightbox-box{width:94vw;padding:12px}
+ .lightbox-img-wrap img{max-height:64vh}
+ .lightbox-caption{font-size:10px}
+}
+</style>
+</head>
+<body>
+  <!-- 左側漂浮文字 -->
+<div class="side-ambient left" aria-hidden="true">
+  <span class="float-keyword  kw-4">月に吠える</span>
+  <span class="float-keyword  kw-2">少女X</span>
+  <span class="float-keyword accent kw-3">滿月</span>
+
+  <div class="float-poem poem-1">
+    片方だけの翼では、空を飛ぶ<br>
+    &emsp;&emsp;ことはできない。彼は窓の外<br>
+    &emsp;&emsp;&emsp;&emsp;にいる彼らを見つめた。
+  </div>
+
+  <div class="float-poem poem-2">
+    いつも、<br>
+    &emsp;&emsp;なぜおれはこれなんだ、<br>
+    犬よ、<br>
+    &emsp;&emsp;青白いふしあはせの犬よ。
+  </div>
+</div>
+
+<!-- 右側漂浮文字 -->
+<div class="side-ambient right" aria-hidden="true">
+  <span class="float-keyword accent kw-1">黑貓</span>
+  <span class="float-keyword accent kw-5">玫瑰</span>
+  <span class="float-keyword  kw-6">汚れつちまつた悲しみに</span>
+
+  <div class="float-poem poem-3">
+    汚れつちまつた悲しみに<br>
+    &emsp;&emsp;今日も小雪の降りかかる<br>
+    汚れつちまつた悲しみに<br>
+    &emsp;&emsp;今日も風さへ吹きすぎる
+  </div>
+</div>
+<header>
+  <div class="brand">
+    <span class="brand-name">月宿</span>
+    <span class="brand-en">TSUKIYADO ARCHIVE</span>
+  </div>
+  <a class="back" href="index.html#characters">← RETURN TO CHARACTERS</a>
+</header>
+
+<div class="shell">
+<main>
+  <div class="record-head">
+    <span class="record-no">01</span>
+    <h1>人物檔案</h1>
+    <span class="en">PERSONNEL RECORD</span>
+  </div>
+
+  <section class="profile">
+    <div>
+      <!-- 點擊相框跳出適中大小的橫式圖片（在 data-zoom-src 填入橫式圖檔路徑） -->
+      <div class="portrait-frame"
+           id="portraitTrigger"
+           data-zoom-src="images/naru_full.png"
+           data-zoom-caption="UTSUROKI NARU — WIDE ARCHIVAL FRAME"
+           role="button"
+           tabindex="0"
+           aria-label="點擊放大檢視橫式立繪">
+        <span class="portrait-zoom-badge">+ ENLARGE</span>
+        <div class="portrait">
+          <img src="images/naru.png" alt="空木鳴">
+        </div>
+      </div>
+      <div class="portrait-note"><span>PORT MAFIA</span><span>FILE NO. 001</span></div>
+    </div>
+
+    <div class="identity">
+      <div class="eyebrow">PORT MAFIA / PERSONNEL FILE</div>
+      <h2>空木 鳴</h2>
+      <div class="roman">UTSUROKI &emsp;NARU</div>
+      <blockquote class="quote">
+        <p>「無法飛翔的他墜入了滿是棘刺的花園。<br>即使是身處荊棘，他仍嚮往著蔚藍的天空。」</p>
+        <small>—— NARU「瑕疵品」／繪本『少女X』</small>
+      </blockquote>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅰ</span><h3>基本資料</h3><span class="en">BASIC INFORMATION</span>
+    </div>
+    <div class="data-grid">
+      <div class="data-item"><span class="label">NAME</span><div class="value">空木 鳴</div></div>
+      <div class="data-item"><span class="label">AFFILIATION</span><div class="value">港口黑手黨</div></div>
+      <div class="data-item"><span class="label">AGE</span><div class="value">18歲</div></div>
+      <div class="data-item"><span class="label">HEIGHT</span><div class="value">150 cm</div></div>
+      <div class="data-item"><span class="label">ABILITY</span><div class="value">《少女X》</div></div>
+      <div class="data-item"><span class="label">DIVISION</span><div class="value">尾崎紅葉部門</div></div>
+      <div class="data-item"><span class="label">WEAPON</span><div class="value">手槍、狙擊步槍</div></div>
+      <div class="data-item"><span class="label">PREFERENCE</span><div class="value">喜歡睡覺，休假時通常不特別安排活動。</div></div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅱ</span><h3>異能力《少女X》</h3><span class="en">ABILITY RECORD</span>
+    </div>
+    <div class="ability">
+      <p>可對物件施加標記，藉此掌握標記物的位置、方向、距離與移動狀態。<br>鳴能透過異能追蹤目標，並可使用共享視野的方式確認標記物周遭的景象。
+        <br>異能力名稱取自空木鳴的繪本〈少女X〉。</p>
+      <div class="ability-limit">能力限制｜同時最多標記兩個物件。異能不會直接提供物件的身分、外觀或性別等額外資訊；共享視野不包含聲音。</div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅳ</span><h3>性格與日常</h3><span class="en">PERSONALITY &amp; DAILY</span>
+    </div>
+    <div class="ability">
+      <p>對外安靜、容易放空，常給人一種心不在焉的印象；在熟人面前則會展現調皮的一面。<br>
+        喜歡睡覺與食物，不浪費食物，也不會輕易碰觸中也珍惜的帽子。<br>
+        休假時通常待在家裡，除非有人邀約才會出門。</p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅴ</span><h3>新人禮</h3><span class="en">INITIATION GIFT</span>
+    </div>
+    <div class="ability">
+      <p>空木鳴的新人禮是森衣櫃裡最小的一件黑色西裝外套，但對9歲的空木鳴來說還是太大，而且跑步時會一直掉所以就索性掛在手肘。<br>即使18歲了，他穿那件西裝外套時仍沒有真正合身。</p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅵ</span><h3>人物關係</h3><span class="en">RELATIONSHIPS</span>
+    </div>
+    <div class="ability">
+      <div class="relation-list">
+        <div class="relation-item">
+          <div class="relation-head">
+            <h4>萩原 朔太郎</h4>
+          </div>
+          <p>
+            幼年時期在貧民窟相識，萩原曾分給年幼的鳴食物，此後鳴便逐漸跟在他身邊，甚至稱呼他為「萩原老師」。<br>
+            一同加入港口黑手黨，目前共同生活。<br>
+            萩原是她長期崇拜、視為家人的重要夥伴。她曾堅持與萩原待在同一個部門，單純是不想和他分開。<br>
+            港黑成員總戲稱鳴為萩原的跟屁蟲。
+          </p>
+        </div>
+
+        <div class="relation-item">
+          <div class="relation-head">
+            <p> -------------------------------------------------------</p>
+            <h4>中原 中也</h4>
+          </div>
+          <p>
+            住在隔壁的同事與飯友。<br>
+            兩人從工作上的合作逐漸熟悉，開始留意彼此的生活習慣與喜好。<br>
+            進入戀愛階段後，面對他人的詢問，兩人經常含糊地回答：<br>
+            「就那種關係……那種。」
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅶ</span><h3>死亡觀</h3><span class="en">VIEW ON DEATH</span>
+    </div>
+    <div class="ability">
+      <p>空木鳴認為，想活與想死都是個人的選擇。<br>
+        她不會擅自替陌生人決定必須活下來，也不願意親手替對方完成死亡。<br>
+        但她對重要之人的態度有所不同。<br>
+        若萩原選擇自殺，她會直接阻止；若是中也，她可能會攔住他。<br>
+        「還不想要你死掉。」</p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅷ</span><h3>武器與工作</h3><span class="en">ARMAMENT &amp; DUTY</span>
+    </div>
+    <div class="ability">
+      <p>鳴平常使用手槍，部分任務會使用狙擊步槍。<br>
+        她的工作偏向追蹤、情報支援與後續確認，例如利用異能追蹤目標，以及確認寶石的持有者身分。<br>
+        鳴雖隸屬紅葉的部門，但實際上沒有太多工作。<br>
+        她對職位與升遷缺乏興趣，卻會認真完成任務，也會主動到訓練場練習射擊。<br>
+        她提升戰鬥能力的主要動機，是希望自己能保護自己，不要想成為無用的人。</p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section>
+    <div class="section-title">
+      <span class="num">Ⅸ</span><h3>意象紀錄</h3><span class="en">MOTIF INDEX</span>
+    </div>
+    <div class="symbols">
+      <div class="symbol-card">
+        <div class="symbol">♠</div>
+        <div><div class="name">黑貓</div><div class="sub">BLACK CAT</div></div>
+      </div>
+      <div class="symbol-card">
+        <div class="symbol">♣</div>
+        <div><div class="name">牽牛花</div><div class="sub">MORNING GLORY</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- 適中尺寸燈箱 -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lbClose" aria-label="關閉檢視">×</button>
+  <div class="lightbox-box" role="dialog" aria-modal="true" aria-label="放大檢視立繪">
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="空木 鳴 放大立繪">
+    </div>
+    <div class="lightbox-caption">
+      <span id="lbCaption"></span>
+      <span>FILE NO. 001</span>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span>TSUKIYADO ARCHIVE</span>
+  <span>UTSUROKI NARU / 001</span>
+</footer>
+
+<script>
+  const trigger = document.getElementById('portraitTrigger');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbClose = document.getElementById('lbClose');
+
+  function openLightbox() {
+    lbImg.src = trigger.dataset.zoomSrc || trigger.querySelector('img').src;
+    lbCaption.textContent = trigger.dataset.zoomCaption || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  trigger.addEventListener('click', openLightbox);
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLightbox();
+    }
+  });
+
+  lbClose.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeLightbox();
+  });
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+</script>
+</body>
+</html>

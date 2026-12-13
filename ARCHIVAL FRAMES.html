@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昔日影像 ARCHIVAL FRAMES — 月宿 TSUKIYADO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #111110;
+  --panel: #191817;
+  --paper: #292622;
+  --paper2: #211f1c;
+  --white: #d9d0c2;
+  --muted: #82796e;
+  --red: #934b49;
+  --silver: #a9a9b0;
+  --border: rgba(207,190,164,.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: "Noto Serif TC", serif;
+  font-weight: 400;
+  letter-spacing: .08em;
+}
+
+button { font-family: inherit; }
+
+/* 紙張顆粒與背景疊加圖層 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  z-index: 20;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("images/1212.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0.12;
+  filter: blur(0px);
+}
+/* 左右兩側漂浮文字容器（自動偵測主框架外的左右留白區域） */
+.side-ambient {
+  position: fixed;
+  top: 74px; /* 避開頂部 header */
+  bottom: 0;
+  width: max(120px, calc((100vw - min(1200px, 90vw)) / 2));
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  user-select: none;
+}
+
+.side-ambient.left { left: 0; }
+.side-ambient.right { right: 0; }
+
+/* 偏大字體：意象與異能力名稱 */
+.float-keyword {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+  font-size: 60px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  color: rgba(217, 208, 194, 0.11);
+  white-space: nowrap;
+  animation: driftSlow 11s ease-in-out infinite;
+}
+
+.float-keyword.accent {
+  color: rgba(133, 10, 10, 0.329); /* 帶一點暗紅色調 */
+}
+
+/* 偏小字體：三段詩句引文 */
+.float-poem {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: "Noto Serif TC", serif;
+  font-size: 21px;
+  line-height: 2.1;
+  letter-spacing: 0.24em;
+  color: rgba(184, 175, 162, 0.082);
+  white-space: nowrap;
+  animation: driftPoem 14s ease-in-out infinite;
+}
+
+/* 個別位置與時間差錯開，避免重疊或同時上下動 */
+.kw-1 { top: 8%;  left: 24%; animation-delay: 0s; }
+.kw-2 { top: 44%; left: 16%; animation-delay: -3.5s; }
+.kw-3 { top: 72%; left: 26%; animation-delay: -7s; }
+
+.kw-4 { top: 12%; right: 24%; animation-delay: -2s; }
+.kw-5 { top: 46%; right: 24%; animation-delay: -5.5s; }
+.kw-6 { top: 60%; right: 60%; animation-delay: -9s; }
+
+.poem-1 { top: 18%; left: 62%; animation-delay: -1.5s; }
+.poem-2 { top: 56%; left: 66%; animation-delay: -6s; }
+.poem-3 { top: 26%; right: 40%; animation-delay: -4s; }
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translateY(-16px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+}
+
+@keyframes driftPoem {
+  0%, 100% {
+    transform: translateY(14px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-14px);
+    opacity: 0.95;
+  }
+}
+
+/* 當螢幕寬度不足以容納兩側留白時自動隱藏，不影響手機與小視窗閱讀 */
+/* 桌機寬螢幕：左右留白較寬，文字可較舒展 */
+@media (max-width: 1340px) and (min-width: 761px) {
+  .side-ambient {
+    width: 96px;
+  }
+
+  .float-keyword {
+    font-size: 17px;
+    letter-spacing: 0.32em;
+  }
+
+  .float-poem {
+    font-size: 20px;
+    line-height: 1.9;
+  }
+}
+
+/* 手機與窄螢幕：貼邊低調漂浮，避免遮擋主內容與點擊 */
+@media (max-width: 560px) {
+  .side-ambient {
+    width: 44px;
+    top: 84px;
+  }
+
+  .float-keyword {
+    font-size: 38px;
+    letter-spacing: 0.22em;
+    color: rgba(217, 208, 194, 0.11);
+  }
+
+  .float-keyword.accent {
+    color: rgba(133, 10, 10, 0.329);
+  }
+
+.float-poem {
+    font-size: 8.5px;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+    color: rgba(184, 175, 162, 0.082);
+  }
+
+  .kw-2 { top: 42%; left: 10%; }
+  .kw-5 { top: 44%; right: 10%; }
+  .poem-1 { top: 18%; left: 56%; }
+  .poem-2 { top: 58%; left: 14%; }
+  .poem-3 { top: 26%; right: 56%; }
+}
+
+/* 頂部 */
+header {
+  height: 74px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(17, 17, 16, 0.72);
+  backdrop-filter: blur(4px);
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+}
+
+.brand-name {
+  font-size: 22px;
+  letter-spacing: .2em;
+}
+
+.brand-en {
+  font: 12px "Cormorant Garamond", serif;
+  letter-spacing: .25em;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .15em;
+  padding: 10px 0;
+  position: relative;
+  transition: color .25s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--white);
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--red);
+}
+
+/* 外框 */
+.shell {
+  width: min(1200px, 90%);
+  margin: 45px auto;
+  border: 1px solid var(--border);
+  background: rgba(25, 24, 23, 0.78);
+  min-height: 690px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 25px 80px #0008;
+}
+
+.shell::before {
+  content: "ARCHIVAL FRAMES / VISUAL LOG";
+  position: absolute;
+  top: 19px;
+  right: 25px;
+  font: 10px "Cormorant Garamond", serif;
+  color: #655c53;
+  letter-spacing: .25em;
+  z-index: 2;
+}
+
+.page-wrap {
+  padding: 72px 8%;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.page-head .num {
+  color: var(--red);
+  font: 34px "Cormorant Garamond", serif;
+}
+
+.page-head h1 {
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: .18em;
+}
+
+.page-head .en {
+  margin-left: auto;
+  color: var(--muted);
+  font: 12px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+}
+
+.eyebrow {
+  font: 12px "Cormorant Garamond", serif;
+  letter-spacing: .3em;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: #aaa092;
+  text-wrap: pretty;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+/* 返回連結與分類列 */
+.archive-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: .15em;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  transition: .25s;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  color: var(--white);
+  border-color: var(--red);
+}
+
+.back-link:hover {
+  color: var(--white);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  background: rgba(32, 30, 28, 0.7);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.filter-btn:hover {
+  color: var(--white);
+  border-color: rgba(207, 190, 164, .45);
+}
+
+.filter-btn.active {
+  color: var(--white);
+  border-color: var(--red);
+  background: rgba(147, 75, 73, 0.16);
+}
+
+/* 昔日影像畫廊網格 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.frame-card {
+  background: rgba(32, 30, 28, 0.78);
+  border: 1px solid var(--border);
+  padding: 16px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: .3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.frame-card:hover {
+  border-color: rgba(147, 75, 73, .75);
+  transform: translateY(-3px);
+}
+
+.frame-card.hidden {
+  display: none;
+}
+
+.frame-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper2);
+  border: 1px solid rgba(198, 180, 151, .22);
+}
+
+.frame-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform .45s ease, filter .45s ease;
+}
+
+.frame-card:hover .frame-media img {
+  transform: scale(1.03);
+}
+
+.frame-code {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  background: rgba(17, 17, 16, .78);
+  border: 1px solid rgba(207, 190, 164, .22);
+  color: var(--white);
+  font: 10px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+}
+
+.frame-meta {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.frame-tag {
+  font: 11px "Cormorant Garamond", serif;
+  letter-spacing: .22em;
+  color: var(--red);
+}
+
+.frame-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: .12em;
+}
+
+.frame-caption {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* 燈箱檢視器 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 9, 0.88);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-box {
+  width: min(880px, 96vw);
+  max-height: 90vh;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 90px #000;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  overflow: hidden;
+  position: relative;
+}
+
+.lightbox-img-wrap {
+  background: #141312;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: 320px;
+}
+
+.lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-info {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--border);
+}
+
+.lightbox-info h2 {
+  margin: 8px 0 12px;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: .14em;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: rgba(17, 17, 16, .85);
+  border: 1px solid var(--border);
+  color: var(--white);
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lightbox-close:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+footer {
+  width: min(1200px, 90%);
+  margin: -25px auto 30px;
+  display: flex;
+  justify-content: space-between;
+  color: #625b53;
+  font: 11px "Cormorant Garamond", serif;
+  letter-spacing: .25em;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lightbox-box {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .lightbox-info {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 760px) {
+  header {
+    height: auto;
+    padding: 18px 5%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  nav a { font-size: 10px; }
+
+  .shell {
+    width: 94%;
+    margin: 22px auto 40px;
+  }
+
+  .page-wrap {
+    padding: 56px 7% 42px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-head .en,
+  .shell::before {
+    display: none;
+  }
+
+  footer {
+    width: 94%;
+    font-size: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+<!-- 左側漂浮文字 -->
+<div class="side-ambient left" aria-hidden="true">
+  <span class="float-keyword  kw-4">月に吠える</span>
+  <span class="float-keyword  kw-2">少女X</span>
+  <span class="float-keyword accent kw-3">滿月</span>
+
+  <div class="float-poem poem-1">
+    片方だけの翼では、空を飛ぶ<br>
+    &emsp;&emsp;ことはできない。彼は窓の外<br>
+    &emsp;&emsp;&emsp;&emsp;にいる彼らを見つめた。
+  </div>
+
+  <div class="float-poem poem-2">
+    いつも、<br>
+    &emsp;&emsp;なぜおれはこれなんだ、<br>
+    犬よ、<br>
+    &emsp;&emsp;青白いふしあはせの犬よ。
+  </div>
+</div>
+
+<!-- 右側漂浮文字 -->
+<div class="side-ambient right" aria-hidden="true">
+  <span class="float-keyword accent kw-1">黑貓</span>
+  <span class="float-keyword accent kw-5">玫瑰</span>
+  <span class="float-keyword  kw-6">汚れつちまつた悲しみに</span>
+
+  <div class="float-poem poem-3">
+    汚れつちまつた悲しみに<br>
+    &emsp;&emsp;今日も小雪の降りかかる<br>
+    汚れつちまつた悲しみに<br>
+    &emsp;&emsp;今日も風さへ吹きすぎる
+  </div>
+</div>
+<header>
+  <div class="brand">
+    <span class="brand-name">月宿</span>
+    <span class="brand-en">TSUKIYADO ARCHIVE</span>
+  </div>
+
+  <nav>
+    <a href="index.html#home">序章</a>
+    <a href="index.html#characters">人物</a>
+    <a href="index.html#relation">關係</a>
+    <a href="index.html#timeline">年表</a>
+    <a href="index.html#archive" class="active">檔案</a>
+  </nav>
+</header>
+
+<div class="shell">
+  <main class="page-wrap">
+    <div class="page-head">
+      <span class="num">04-C</span>
+      <h1>昔日影像</h1>
+      <span class="en">PAST RELICS</span>
+      <a href="index.html#archive" class="back-link">← 返回資料檔案</a>
+    </div>
+
+    <div class="eyebrow">DARKROOM &amp; VISUAL RECORDS</div>
+    <p>
+      收錄立繪、插畫、角色設定等。<br>點擊任一影像即可放大檢視細節與收錄備註。
+    </p>
+    
+
+    <div class="archive-toolbar">
+
+      <div class="filter-group" role="group" aria-label="影像分類篩選">
+        <button class="filter-btn active" data-filter="all">全部影像</button>
+        <button class="filter-btn" data-filter="portrait">角色立繪</button>
+        <button class="filter-btn" data-filter="illustration">視覺設計</button>
+        <button class="filter-btn" data-filter="darkroom">昔日留影</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- 卡片 1 -->
+      <article class="frame-card" data-category="portrait" data-title="空木 鳴 — 立繪紀錄" data-tag="PORTRAIT / 01" data-note="收錄於人物檔案，黑貓與荊棘意象的基準視覺。">
+        <div class="frame-media">
+          <img src="images/naru_full.png" alt="空木 鳴 立繪">
+          <span class="frame-code">FRAME 01</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">空木 鳴 — 基準立繪</h2>
+          <p class="frame-caption">角色設定圖。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 2 -->
+      <article class="frame-card" data-category="portrait" data-title="萩原 朔太郎 — 立繪紀錄" data-tag="PORTRAIT / 02" data-note="收錄於人物檔案，月夜與犬意象的視覺設定。">
+        <div class="frame-media">
+          <img src="images/hagiwara.png" alt="萩原 朔太郎 立繪">
+          <span class="frame-code">FRAME 02</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">萩原 朔太郎 — 基準立繪</h2>
+          <p class="frame-caption">人物神情與整體色調參考。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 3 -->
+      <article class="frame-card" data-category="darkroom" data-title="中原 中也 — 立繪紀錄" data-tag="PORTRAIT / 03" data-note="玫瑰花叢中的他。">
+        <div class="frame-media">
+          <img src="images/20261122-2.png" alt="中原 中也 立繪">
+          <span class="frame-code">FRAME 03</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">花叢中的他</h2>
+          <p class="frame-caption"></p>
+        </div>
+      </article>
+
+            <!-- 卡片 4 -->
+      <article class="frame-card" data-category="portrait" data-title="空木 鳴 — 立繪紀錄" data-tag="PORTRAIT / 04" data-note="高等部二年級。平時性格文靜，在熟人面前偶爾會做出令人出乎意料的言行。喜歡睡覺，休假時通常不特別安排活動。">
+        <div class="frame-media">
+          <img src="images/20261201.png" alt="空木 鳴 立繪">
+          <span class="frame-code">FRAME 04</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">空木 鳴 — 學園文豪.ver</h2>
+          <p class="frame-caption">櫻眞學園生徒名簿⑫</p>
+        </div>
+      </article>
+
+            <article class="frame-card" data-category="portrait" data-title="空木 鳴 — 立繪紀錄" data-tag="PORTRAIT / 05" data-note="「袖子裡可以藏糧食……」">
+        <div class="frame-media">
+          <img src="images/20261124-2.png" alt="空木 鳴 立繪">
+          <span class="frame-code">FRAME 05</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">PORTRAIT</span>
+          <h2 class="frame-title">空木 鳴 — 大正浪漫.ver</h2>
+          <p class="frame-caption">「袖子裡可以藏糧食……」</p>
+        </div>
+      </article>
+
+      <!-- 卡片 4（可替換為你的新圖檔） -->
+      <article class="frame-card" data-category="illustration" data-title="冒頭 テロップ — 04" data-tag="ILLUSTRATION / 06" data-note="三小隻 冒頭 テロップ">
+        <div class="frame-media">
+          <img src="images/12121.png" alt="插畫紀錄 06">
+          <span class="frame-code">FRAME 06</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">ILLUSTRATION</span>
+          <h2 class="frame-title">冒頭 テロップ</h2>
+          <p class="frame-caption"></p>
+        </div>
+      </article>
+
+      <!-- 卡片 5 -->
+      <article class="frame-card" data-category="darkroom" data-title="昔日留影 — 05" data-tag="DARKROOM / 07" data-note="我看到你了。">
+        <div class="frame-media">
+          <img src="images/20261111.png" alt="昔日留影 07">
+          <span class="frame-code">FRAME 07</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">目光所及</h2>
+          <p class="frame-caption">畫了兩人的眼睛。</p>
+        </div>
+      </article>
+   <!-- 卡片 6 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 08" data-note="追蹤與情報支援型異能力，可標記目標並感知其位置、方向、距離及移動狀態，同時最多標記兩個目標。
+由於直接攻擊能力有限，空木鳴另有接受射擊及狙擊訓練，以補足作戰能力。
+而《少女X》是我自己的繪本，覺得很適合用在這個以作品為異能名的世界觀所以就這樣用ㄌ">
+        <div class="frame-media">
+          <img src="images/20261120.png" alt="昔日留影 08">
+          <span class="frame-code">FRAME 08</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">異能力《少女X》</h2>
+          <p class="frame-caption">「找──到你了。」</p>
+        </div>
+      </article>
+         <!-- 卡片 7 -->
+      <article class="frame-card" data-category="darkroom" data-title="月宿 — 昔日留影" data-tag="DARKROOM / 09" data-note="冬天就是要冷冷。">
+        <div class="frame-media">
+          <img src="images/20261121.png" alt="昔日留影 09">
+          <span class="frame-code">FRAME 09</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">冬日點心</h2>
+          <p class="frame-caption">「 你吃有餡饅頭，我吃鯛魚燒。」</p>
+        </div>
+      </article>
+      <!-- 卡片 7 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 10" data-note="手上的玫瑰是要給那個人ㄉ……路過花店時覺得玫瑰很像他所以就跑去買了。">
+        <div class="frame-media">
+          <img src="images/20261124.png" alt="昔日留影 10">
+          <span class="frame-code">FRAME 10</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">意外的禮物</h2>
+          <p class="frame-caption">「工作結束後的禮物。」</p>
+        </div>
+      </article>
+      <!-- 卡片 7 -->
+      <article class="frame-card" data-category="darkroom" data-title="中原中也 — 昔日留影" data-tag="DARKROOM / 11" data-note="「你怎麼臉紅了。」">
+        <div class="frame-media">
+          <img src="images/22.png" alt="昔日留影 11">
+          <span class="frame-code">FRAME 11</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">chu chu chu</h2>
+          <p class="frame-caption">❤❤❤</p>
+        </div>
+      </article>
+            <!-- 卡片 7 -->
+      <article class="frame-card" data-category="darkroom" data-title="昔日留影 — 12" data-tag="DARKROOM / 12" data-note="「偷偷牽手應該沒人發現吧！」">
+        <div class="frame-media">
+          <img src="images/20261128-2.png" alt="昔日留影 12">
+          <span class="frame-code">FRAME 12</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">偷偷牽手</h2>
+          <p class="frame-caption">「偷偷牽手應該沒人發現吧！」</p>
+        </div>
+      </article>
+     <!-- 卡片 7 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 13" data-note="空木鳴、16歲、因為供起來的仙貝被某人吃掉與他大吵一架">
+        <div class="frame-media">
+          <img src="images/20261128-3.png" alt="昔日留影 13">
+          <span class="frame-code">FRAME 13</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">仙貝事變</h2>
+          <p class="frame-caption">「你給我吐出來！」<br>「我最討厭你了」<br>「我不要你的仙貝這不是原本的那個了。」</p>
+        </div>
+      </article>
+           <!-- 卡片 7 -->
+      <article class="frame-card" data-category="darkroom" data-title="空木 鳴 — 昔日留影" data-tag="DARKROOM / 14" data-note="不要跟他說喔，要保密喔！">
+        <div class="frame-media">
+          <img src="images/20261208.png" alt="昔日留影 14">
+          <span class="frame-code">FRAME 14</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">偷偷穿</h2>
+          <p class="frame-caption">今天偷穿他的衣服……</p>
+        </div>
+      </article>
+
+      <!-- 卡片 6 
+      <article class="frame-card" data-category="darkroom" data-title="昔日留影 — 06" data-tag="DARKROOM / 06" data-note="複製整段 article.frame-card 即可繼續增加圖片。">
+        <div class="frame-media">
+          <img src="images/1212.png" alt="昔日留影 06">
+          <span class="frame-code">FRAME 06</span>
+        </div>
+        <div class="frame-meta">
+          <span class="frame-tag">DARKROOM</span>
+          <h2 class="frame-title">未命名底片</h2>
+          <p class="frame-caption">待填入新圖檔與說明文字。</p>
+        </div>
+      </article>
+    </div>
+  </main>
+</div> -->
+
+<!-- 燈箱 -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lightbox-close" id="lbClose" aria-label="關閉檢視">×</button>
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lightbox-info">
+      <div>
+        <div class="frame-tag" id="lbTag"></div>
+        <h2 id="lbTitle"></h2>
+        <p id="lbNote"></p>
+      </div>
+      <div style="font:11px 'Cormorant Garamond',serif;letter-spacing:.2em;color:var(--muted);">
+        TSUKIYADO PAST RELICS
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>TSUKIYADO ARCHIVE</span>
+  <span>PAST RELICS</span>
+</footer>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const frameCards = document.querySelectorAll('.frame-card');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+
+      frameCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTag = document.getElementById('lbTag');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbNote = document.getElementById('lbNote');
+  const lbClose = document.getElementById('lbClose');
+
+  frameCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbTag.textContent = card.dataset.tag || '';
+      lbTitle.textContent = card.dataset.title || '';
+      lbNote.textContent = card.dataset.note || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+</script>
+
+</body>
+</html>
