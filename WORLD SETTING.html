@@ -28,6 +28,7 @@ body {
   font-family: "Noto Serif TC", serif;
   font-weight: 400;
   letter-spacing: .08em;
+  overflow-x: clip;
 }
 
 /* 紙張顆粒與背景疊加圖層 */
@@ -121,19 +122,8 @@ body::after {
 
 @media (max-width: 1340px) and (min-width: 761px) {
   .side-ambient { width: 96px; }
-  .float-keyword { font-size: 17px; letter-spacing: 0.32em; }
-  .float-poem { font-size: 20px; line-height: 1.9; }
-}
-
-@media (max-width: 560px) {
-  .side-ambient { width: 44px; top: 84px; }
-  .float-keyword { font-size: 38px; letter-spacing: 0.22em; }
-  .float-poem { font-size: 8.5px; line-height: 1.7; letter-spacing: 0.12em; }
-  .kw-2 { top: 42%; left: 10%; }
-  .kw-5 { top: 44%; right: 10%; }
-  .poem-1 { top: 18%; left: 56%; }
-  .poem-2 { top: 58%; left: 14%; }
-  .poem-3 { top: 26%; right: 56%; }
+  .float-keyword { font-size: 28px; letter-spacing: 0.3em; }
+  .float-poem { font-size: 16px; line-height: 1.9; }
 }
 
 /* 頂部導覽 */
@@ -328,6 +318,10 @@ nav a.active::after {
   letter-spacing: .12em;
 }
 
+.setting-notes span {
+  line-height: 1.8;
+}
+
 .setting-notes span b {
   color: var(--white);
   font-weight: 400;
@@ -390,13 +384,45 @@ footer {
   }
 }
 
+/* 手機與平板窄螢幕自適應 */
 @media (max-width: 760px) {
+  .side-ambient {
+    width: 36px;
+    top: 116px;
+  }
+
+  .float-keyword {
+    font-size: 26px;
+    letter-spacing: 0.2em;
+  }
+
+  .float-poem {
+    font-size: 9px;
+    line-height: 1.75;
+    letter-spacing: 0.12em;
+  }
+
+  .kw-1 { top: 6%;  left: 8%; }
+  .kw-2 { top: 42%; left: 8%; }
+  .kw-3 { top: 74%; left: 8%; }
+  .kw-4 { top: 10%; right: 8%; }
+  .kw-5 { top: 46%; right: 8%; }
+  .kw-6 { top: 70%; right: 8%; }
+
+  .poem-1 { top: 18%; left: 52%; }
+  .poem-2 { top: 56%; left: 48%; }
+  .poem-3 { top: 26%; right: 48%; }
+
   header {
     height: auto;
-    padding: 18px 5%;
+    padding: 16px 5%;
     align-items: flex-start;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 20px;
   }
 
   nav {
@@ -405,15 +431,87 @@ footer {
     gap: 4px;
   }
 
-  nav a { font-size: 10px; }
+  nav a {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
 
   .shell {
-    width: 94%;
-    margin: 22px auto 40px;
+    width: 92%;
+    margin: 20px auto 36px;
+    min-height: auto;
   }
 
   .page-wrap {
-    padding: 56px 7% 42px;
+    padding: 40px 6% 42px;
+  }
+
+  .page-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+  }
+
+  .page-head .num {
+    font-size: 26px;
+  }
+
+  .page-head h1 {
+    font-size: 19px;
+  }
+
+  .page-head .back-link {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  .setting-layout {
+    gap: 36px;
+    margin-top: 8px;
+  }
+
+  .setting-text h2 {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+
+  .setting-text p {
+    font-size: 13px;
+    line-height: 2.25;
+    margin-bottom: 18px;
+    line-break: auto;
+  }
+
+  .setting-text p br {
+    display: none;
+  }
+
+  .setting-notes {
+    margin-top: 28px;
+    padding-top: 20px;
+    gap: 12px;
+    font-size: 11.5px;
+  }
+
+  .setting-notes span b {
+    display: inline-block;
+    margin-right: 10px;
+  }
+
+  .manuscript-sheet {
+    width: 200px;
+    height: 300px;
+    padding: 24px 20px;
+  }
+
+  .manuscript-sheet span {
+    font-size: 12px;
+    letter-spacing: 0.24em;
   }
 
   .page-head .en,
@@ -422,8 +520,26 @@ footer {
   }
 
   footer {
-    width: 94%;
+    width: 92%;
+    margin: -10px auto 26px;
     font-size: 9px;
+    letter-spacing: .16em;
+  }
+}
+
+/* 超小螢幕收斂左右漂浮字 */
+@media (max-width: 420px) {
+  .side-ambient {
+    width: 24px;
+  }
+
+  .float-keyword {
+    font-size: 20px;
+    letter-spacing: 0.16em;
+  }
+
+  .float-poem {
+    display: none;
   }
 }
 </style>
@@ -503,7 +619,6 @@ footer {
         <p>
           《月宿 TSUKIYADO》便以此世界觀為背景，從港口黑手黨的一隅展開，記錄原創角色「空木鳴」、「萩原朔太郎」與「中原中也」三人的日常與同行的軌跡。
         </p>
-
 
         <div class="setting-notes">
           <span><b>主要舞台</b>架空都市・橫濱（港口黑手黨）</span>
